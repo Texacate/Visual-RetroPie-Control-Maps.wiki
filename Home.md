@@ -86,7 +86,7 @@ The software consist of three main components
  
 (describe how to obtain my python client/server scripts)
 
-(how install get FIB)
+(how install get FBI)
 
 (how to set up a daemon on RPi2 to auto-run the server)
 
