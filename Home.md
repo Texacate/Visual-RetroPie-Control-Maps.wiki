@@ -1,8 +1,8 @@
 
-##PROJECT GOAL
+# PROJECT GOAL
 Displaying a visual map or legend of how the hardware control are mapped, on a RetroPie cabinet
 
-##INTRODUCTION
+# INTRODUCTION
 
 The inspiration for this project came out of a desire to improve the user friendliness of my RetroPie arcade cabinet.  
 
@@ -13,7 +13,7 @@ This project is more advanced, and is not for intended someone brand new to Rert
 Note: This is still a work in progress, but I do have a prototype working. Please send any feedback to <email_addr>.  
 
 
-##BACKGROUND
+# BACKGROUND
 
 My cabinet is a two player system, with 1 joystick and 6 action buttons per player, a track-ball in the center, and pinball buttons on the sides.  This heart of my system a Raspberry Pi 3B.
 
@@ -25,40 +25,36 @@ Solving this problem for arcade games on my multi-game cabinet was the main insp
 https://retropie.org.uk/forum/topic/21464/show-control-panel-layout-before-game-starts-in-retropie-just-like-arcade1up-does
 This thread has lots of great idea on how to generate and display the button mapping.    
 
-##PROBLEMS
+# PROBLEMS
 
 There’s lots of little problems and decision that need to be made when crafting a solution.  In general, you have to decide:
 
-What controls do you want to display
+## What controls do you want to display
 * Just the buttons ?
 * Joysticks too ?
 * Trackballs and spinners ?
-
-Where to display the control map
+## Where to display the control map
 * Somewhere on a main display screen?
 * On a separate screen ?
-
-When to display the control map
+## When to display the control map
 * Persistently so it is visible during game play?
 * On-Demand?
 * Temporarily, at the beginning of game play ?
-
-Where to get the control mapping information?
+## Where to get the control mapping information?
 * What format it it in ?
 * Since the is not such thing a s a standard MAME cabinet layout, what is available to generate control mapping diagrams that match MY cabinet layout?
 
-##The W’s influence the all How-To decisions.
+# The W’s influence the all How-To decisions.
 
-My personal requirements 
+## My personal requirements 
 * I was only concerned with labeling the button actions.
 * I wanted the map to be persistent.  When the game was active, I wanted to be a to glance at the control map, and ignore it when I don’t need it.
 * I did not want a “transparent” map to obscure the main game area. 
 You have have different requirements, and a different solution much suit you better.  
 
-Therefore
+## Therefore
 * If I am to display a persistent button map on the main screen, and I don’t want to obscure the game play area, then the overlay is the only place to do it. 
 * Alternatively, if I use a second, much smaller LED screen to display the ButtonMap, it can be located somewhere else, ask would not impact ant of the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talked artists than I will ever be. It would be a shame to cover up a portion of them.
-
 
 
 # Hardware
