@@ -25,7 +25,7 @@ https://retropie.org.uk/forum/topic/21464/show-control-panel-layout-before-game-
 This thread has lots of great ideas on how to generate and display the button mapping.    
 
 # Decision
-There’s lots of little problems and decisions that need to be made when crafting a solution.  In general, you have to decide:
+There are many decisions that need to be made when crafting a solution.  In general, you have to choose:
 
 ### What controls do you want to display
 * Just the buttons?
@@ -42,10 +42,10 @@ There’s lots of little problems and decisions that need to be made when crafti
 * What format is it in?
 * Since the is no such thing as a standard MAME cabinet layout, what tools are available to generate custom diagrams that match a specific cabinet's control layout?
 
-# The W’s influence the all How-To decisions.
+# The W’s influence the all HowTo decisions.
 
 ## My personal requirements 
-Your requirements might be different, and would lead to different type of solution. Also, there are many different way to solve a problem.  This is just one such way.
+Your requirements might be different, and would lead to different type of solution. Also, there are many different ways to solve a problem.  This is just one such way.
 
 * I was concerned mostly with labeling the button actions.
 * I wanted the map to be persistent, yet non-intrusive.  When the game is active, I want to be able to glance at the control map, and ignore it when I don’t need it.
@@ -57,7 +57,7 @@ Your requirements might be different, and would lead to different type of soluti
 
 # Hardware
 
-My hardware setup consists of two Raspberry Pi devices, each with their own display.  The main RPi runs RetroPie, and drives the large HDMI display in my cabinet.  The buttonMap display is a 5” LCD display driven by a second RPi.  It’s located under the large HDMI monitor, close to my Player1 controls.   Down the road, I might extent the project to have two button map displays, one for each player.
+My hardware setup consists of two Raspberry Pi devices, each with their own display.  The main RPi runs RetroPie, and drives the large HDMI display in my cabinet.  The buttonMap display is a 5” LCD display driven by a second RPi.  It’s located under the large HDMI monitor, close to my Player1 controls.   Down the road, I might extend the project to include two button map displays, one for each player.
 
 (insert picture of final setup)
 
