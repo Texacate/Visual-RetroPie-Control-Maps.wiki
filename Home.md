@@ -5,9 +5,9 @@ Displaying a visual map or legend of how the hardware control are mapped to in-g
 
 The inspiration for this project came out of a desire to improve the user friendliness of my RetroPie arcade cabinet.  
 
-If you want get started in retro and are new to RetrioPie, I would encourage anyone to visit http://retropie.org.uk  It is an excellent resource.   
+If you want get started in retro gaming and are new to RetrioPie, I would encourage anyone to visit http://retropie.org.uk  It is an excellent resource.   
 
-This project is more advanced, and is not for intended someone new to RetroPie and MAME cabinets.  It assumes some basic knowledge of RetroPie, EmulationStation, RetroArch, SSH, and the linux shell.  If you are building you own standup, multi-player, multi-system gaming cabinet based on RetroPie, then I hope you find this helpful.
+This project is more advanced, and is not for intended someone new to RetroPie and MAME cabinets.  It assumes some basic knowledge of RetroPie, EmulationStation, RetroArch, SSH, and the linux shell.  But, if you're building you own multi-player, multi-system gaming cabinet based on RetroPie, then I hope you find this helpful.
 
 Note: This is still a work in progress, but I do have a prototype working. Please send any feedback to <email_addr>.  
 
@@ -16,9 +16,9 @@ Note: This is still a work in progress, but I do have a prototype working. Pleas
 
 My cabinet is a two player system, with 1 joystick and 6 action buttons per player, a track-ball in the center, and pinball buttons on the sides.  This heart of my system a Raspberry Pi 3B.
 
-As you know, virtually every original arcade cabinet had a unique control layout, with different numbers of buttons. MAME cabinets are already a design compromise with buttons going used in many games.   My first step to improve  user friendliness was to illuminate only the buttons that are active in any given game. I installed LED buttons, and a 16 channel LED driver from Ultimark. The software to drive the button LED is called called _Poor-man's LEDBlinky with RetroPie and Pac-Drive_.  I recommend doing this as a first step before tackling a project like the one I’m describing.
+As you know, virtually every original arcade cabinet had a unique control layout, with different numbers of buttons. MAME cabinets are already a design compromise with buttons going used in many games.   My first step to improve  user friendliness was to illuminate only the buttons that are active in any given game. I installed LED buttons, and a 16 channel LED driver from Ultimark. The software to drive the button LEDs is found here [Poor-man's LEDBlinky with RetroPie and Pac-Drive](https://gist.github.com/savetheclocktower/c7644597c9c4c3990b7fee363d5f03c1).  I recommend doing this as a first step before tackling a project like this.
 
-Next, I wanted an easy way to remind myself “what buttons cause what action”, in any given arcade game. For console games, remembering the button functionality is less of a problem. The original consoles systems had fewer buttons, and there is only one controller layout to deal with.
+Next, I wanted an easy way to remind myself **_what buttons cause what action_**, in any given arcade game. For console games, remembering the button functionality is less of an issue. The original consoles systems had fewer buttons, and there is only one controller layout to deal with.
 
 Solving this problem for arcade games on multi-game cabinets was the main inspiration of this project. After posting on the RetroPie forums, I was forwarded to an earlier thread with more-or-less the same objective.
 https://retropie.org.uk/forum/topic/21464/show-control-panel-layout-before-game-starts-in-retropie-just-like-arcade1up-does
