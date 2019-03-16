@@ -5,7 +5,7 @@ Displaying a visual map or legend of how the hardware control are mapped to in-g
 
 The inspiration for this project came out of a desire to improve the user friendliness of my RetroPie arcade cabinet.  
 
-If you want get started in retro gaming and are new to RetrioPie, I would encourage anyone to visit http://retropie.org.uk  It is an excellent resource.   
+If you want to get started in retro gaming and are new to RetrioPie, I would encourage anyone to visit http://retropie.org.uk  It is an excellent resource.   
 
 This project is more advanced, and is not for intended someone new to RetroPie and MAME cabinets.  It assumes some basic knowledge of RetroPie, EmulationStation, RetroArch, SSH, and the linux shell.  But, if you're building you own multi-player, multi-system gaming cabinet based on RetroPie, then I hope you find this helpful.
 
