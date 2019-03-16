@@ -1,8 +1,8 @@
 
-# PROJECT GOAL
+# Project Goal
 Displaying a visual map or legend of how the hardware control are mapped, on a RetroPie cabinet
 
-# INTRODUCTION
+# Introduction 
 
 The inspiration for this project came out of a desire to improve the user friendliness of my RetroPie arcade cabinet.  
 
@@ -13,7 +13,7 @@ This project is more advanced, and is not for intended someone brand new to Rert
 Note: This is still a work in progress, but I do have a prototype working. Please send any feedback to <email_addr>.  
 
 
-# BACKGROUND
+# Background
 
 My cabinet is a two player system, with 1 joystick and 6 action buttons per player, a track-ball in the center, and pinball buttons on the sides.  This heart of my system a Raspberry Pi 3B.
 
@@ -68,21 +68,26 @@ My hardware setup consists of two Raspberry Pi devices, each with their own disp
 Initially I thought I could use a single RPi, and have game running on the HDMI port and have a static image on the LCD port.   However Raspian only has one frame buffer.  You can drive the HDMI port, or the LCD port, but not both at the time.  There are workarounds, but they were beyond my experience. This limtiation is how I arrived at using a second RPi for the button map.
 
 
-# Software summary 
+# Software Summary 
 
-The software consist of three main components.
-1. * Something to generate a set button map
-1. * RPi1 must tell RPi2 what game is plying, and
-1. * RPi2 must display the appropriate button map.
+The software consist of three main components
+1. Something to generate a set button map
+1. RPi1 must tell RPi2 what game is plying, and
+1. RPi2 must display the appropriate button map.
 
 ## Generating a per-game button map that matches the layout of my cabinet’s controls
+(describe the graphic generation process) 
 
 ## Pi-to-Pi communication
+(desribe the python client/server, and instruction set)
 
 ## Display the selected button map
+(describe the image hierarchy, selection rules)
 
+# Installing the software components 
+(describe how to obtain my python client/server scripts)
+(how install get FIB)
+(how to set up a daemon on RPi2 to auto-run the server)
 
-## Installing the software components 
-
-
-## Testing and Configuring the software
+# Testing and Configuring the software
+(testing tips)
