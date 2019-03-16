@@ -45,23 +45,23 @@ There’s lots of little problems and decisions that need to be made when crafti
 # The W’s influence the all How-To decisions.
 
 ## My personal requirements 
-You have have different requirements, and a different solution may suit your situation better.  
+Your requirements might be different, and would lead to different type of solution. Also, there are many different way to solve a problem.  This is just one such way.
 
 * I was concerned mostly with labeling the button actions.
-* I wanted the map to be persistent.  When the game was active, I wanted to be able to glance at the control map, and ignore it when I don’t need it.
+* I wanted the map to be persistent, yet non-intrusive.  When the game is active, I want to be able to glance at the control map, and ignore it when I don’t need it.
 * I did not want a “transparent” map to obscure the main game area. 
 
 ## Display Options
-* In order to display a persistent button map on the main screen, and not obscure the game play area, the RetroArch overlay is the only place to do it.  RetroArch does not support layer of overlay art like HyperSpin does. 
-* Alternatively, a second, much smaller LCD screen could be used to display the ButtonMap. It would not impact the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talked artists than I will ever be. I felt it would be a shame to cover up a portion of the artwork.
+* In order to display a persistent button map **on the main screen**, and not obscure the game play area, the RetroArch overlay is the only place to do it.  RetroArch does not support layers of overlay art. 
+* Alternatively, a second, much smaller LCD screen could be used to display the button map. It would not impact the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talked artists than I will ever be. I felt it would be a shame to cover up a portion of their artwork.
 
 # Hardware
 
 My hardware setup consists of two Raspberry Pi devices, each with their own display.  The main RPi runs RetroPie, and drives the large HDMI display in my cabinet.  The buttonMap display is a 5” LCD display driven by a second RPi.  It’s located under the large HDMI monitor, close to my Player1 controls.   Down the road, I might extent the project to have two button map displays, one for each player.
 
-<insert picture of final setup>
+(insert picture of final setup)
 
-<insert closeup of button map>
+(insert closeup of button map)
 
 Initially I thought I could use a single RPi, and have the game run via the HDMI port and also have a static image displayed on the LCD port.   However Raspian only has one frame buffer.  You can drive the HDMI port, or the LCD port, but not both at the same time.  There are workarounds, but they were beyond my experience level. This limtiation is how I arrived at using a second RPi for the button map.
 
