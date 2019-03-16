@@ -70,7 +70,10 @@ Initially I thought I could use a single RPi, and have game running on the HDMI 
 
 # Software summary 
 
-The software consist of three main components. 1) Something to generate a set button map, 2) RPi1 must tell RPi2 what game is plying, and 3) RPi2 must display the appropriate button map.
+The software consist of three main components.
+1. * Something to generate a set button map
+1. * RPi1 must tell RPi2 what game is plying, and
+1. * RPi2 must display the appropriate button map.
 
 ## Generating a per-game button map that matches the layout of my cabinet’s controls
 
