@@ -53,7 +53,7 @@ Your requirements might be different, and would lead to different type of soluti
 
 ## Display Options
 * In order to display a persistent button map **on the main screen**, and not obscure the game play area, the RetroArch overlay is the only place to do it.  RetroArch does not support layers of overlay art. 
-* Alternatively, a second, much smaller LCD screen could be used to display the button map. It would not impact the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talked artists than I will ever be. I felt it would be a shame to cover up a portion of their artwork.
+* Alternatively, a second, much smaller LCD screen could be used to display the button map. It would not impact the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talented artists than I will ever be. I felt it would be a shame to cover up a portion of their artwork.
 
 # Hardware
 
