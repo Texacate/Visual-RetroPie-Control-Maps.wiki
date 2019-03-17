@@ -1,6 +1,15 @@
 # Project Goal
 Displaying a visual diagram (or legend) of how the in-game actions of the **currently selected game** are mapped to the hardware controls (buttons, joysticks, trackballs, spinners, etc).
 
+# Table of Contents
+[Introduction](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#design-decisions)  
+[Background](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#background)
+[Design Decisions](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#design-decisions) 
+[Hardware Summary](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#hardware-summary)  
+[Software Summary](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#software-summary)  
+[Installing the software components](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#installing-the-software-components)  
+[Testing and configuration](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#testing-and-configuration)
+
 # Introduction 
 The inspiration for this project came out of a desire to improve the user friendliness of my RetroPie arcade cabinet.  
 
@@ -55,7 +64,7 @@ Your requirements might be different, and there's many different ways to solve a
 
 Note: Although this project is intended to display control-map diagrams, it could easily be altered to display a dynamic marquee, box art, flyers, or any number of things.  The software doesn't much care what image it's displaying. 
 
-# Hardware
+# Hardware Summary
 My hardware setup consists of two Raspberry Pi devices, each with their own display.  The main rRaspberry Pi (RPi1) runs RetroPie, and drives a 28" HDMI display in my cabinet.  The buttonMap display is a 5” LCD display driven by a second Raspberry Pi (RPi2).  It’s located under the large HDMI monitor, close to my Player1 controls.   Down the road, I might extend the project to include multiple button map displays, one for each player.
 
 (insert picture of final setup)
@@ -129,6 +138,6 @@ Finally: Upon the ending a game, the client instructs the server to display the 
 
 (how to set up a daemon on RPi2 to auto-run the server)
 
-# Testing and configuring the software
+# Testing and configuration
 
 (testing tips)
