@@ -1,5 +1,7 @@
 # Project Goal
-Displaying a visual diagram (or legend) of how the in-game actions of the **currently selected game** are mapped to the hardware controls (buttons, joysticks, trackballs, spinners, etc).
+Displaying a visual diagram (or legend) of how the in-game actions of the **currently selected game** are mapped to the hardware controls (buttons, joysticks, trackballs, spinners, etc).  
+
+Note: Although this project is intended to display control-map diagrams, it could easily be altered to display a dynamic marquee, box art, flyers, or any number of things.  The software doesn't much care what image it's displaying. 
 
 # Table of Contents
 [Introduction](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#design-decisions)  
@@ -49,20 +51,15 @@ There are many decisions that need to be made when crafting a solution.  In gene
 * What format is it in?
 * Since the is no such thing as a standard MAME cabinet layout, what tools are available to generate custom diagrams that match a specific cabinet's control layout?
 
-# The W’s influence the all HowTo decisions.
-
-## My personal requirements 
+### My personal requirements 
 Your requirements might be different, and there's many different ways to solve a problem.  This is just one such way.
-
 * I was concerned mostly with labeling the button actions.
 * I wanted the map to be persistent, yet non-intrusive.  When the game is active, I want to be able to glance at the control map, and ignore it when I don’t need it.
 * I did not want a “transparent” map to obscure the main game area. 
 
-## Display Options
+### Display Options
 * In order to display a persistent button map **on the main screen**, and not obscure the game play area, the RetroArch overlay is the only place. While RetroArch can display some generic controls over the game video, I didn't find it useful. And RetroArch does not support multiple layers in overlay/bezel area of the screen.
 * Alternatively, a second, much smaller dedicated LCD screen could be used to display the button map. It would not impact the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talented artists than I will ever be. I felt it would be a shame to cover up a portion of their artwork.  This is the route I chose.
-
-Note: Although this project is intended to display control-map diagrams, it could easily be altered to display a dynamic marquee, box art, flyers, or any number of things.  The software doesn't much care what image it's displaying. 
 
 # Hardware Summary
 My hardware setup consists of two Raspberry Pi devices, each with their own display.  The main rRaspberry Pi (RPi1) runs RetroPie, and drives a 28" HDMI display in my cabinet.  The buttonMap display is a 5” LCD display driven by a second Raspberry Pi (RPi2).  It’s located under the large HDMI monitor, close to my Player1 controls.   Down the road, I might extend the project to include multiple button map displays, one for each player.
@@ -71,11 +68,8 @@ My hardware setup consists of two Raspberry Pi devices, each with their own disp
 
 (insert closeup of button map)
 
-
-
 # Software Summary 
-
-The software consist of three main components
+The software consist of three main components  
 1. Something to generate a set of button map images
 1. RPi1 must tell RPi2 what game is playing, and
 1. RPi2 must display the appropriate button map.
