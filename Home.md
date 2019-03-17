@@ -8,7 +8,7 @@ If you want to get started in retro gaming and are new to RetrioPie, I would enc
 
 This project is more advanced, and is not for intended someone new to RetroPie and MAME cabinets.  It assumes some basic knowledge of RetroPie, EmulationStation, RetroArch, SSH, and the linux shell.  But, if you're building you own multi-player, multi-system gaming cabinet based on RetroPie, then I hope you find this helpful.
 
-Note: This is still a work in progress, but I do have a prototype working. Please send any feedback to <email_addr>.  
+Note: This is still a work in progress, but I do have a prototype working.
 
 # Background
 
