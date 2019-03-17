@@ -101,8 +101,8 @@ Corresponds the rom being selected in EmulationStation on RPi1:
 `/home/pi/RetroPie/neogeo/sf2.zip`  
 
 * The default for the **button map_root_directory** is `/home/pi/button_map`, but the user can change this by editing the `image_dir` variable near the top of the `simpleServer.py` file.
-* The default for the **system_name** will be determined by arguments passed to the run_command-onstart.sh EmulationStation. You must use the same directory structure on the server/RPi2 for images, as the client/RPi1 uses for roms.
-* The **rom_basename** will be determined by the rom name passed to the run_command-onstart.sh by EmulationStation. Note: I strip off the suffix (.zip, .7x, etc.) inside the run_command-onstart.sh scripts before passing the basename of the rom file to the client program.  The images on the server files must begin with exact same basename, else the desired image won't be found.
+* The default for the **system_name** will be determined by arguments passed to the run_command-onstart.sh EmulationStation. You must use the same directory structure on the server/RPi2 for images, as the client/RPi1 uses for roms, else the desired image won't be found.
+* The **rom_basename** will be determined by by EmulationStation. It is passed to the run_command-onstart.sh, echo intern call the client program.  Note: I strip off the suffix (.zip, .7x, etc.) inside the run_command-onstart.sh scripts before passing the basename of the rom file to the client program.  The image file on the server must have the exact same basename as the rom, else the desired image won't be found.
 * The default **image_suffix** for the image file is `.png`.  However the user can change this by editing the `image_type` variable near the top of the `simpleServer.py` file. Typical extensions might be: `.jpg`, or `-image.jpg`
 
 ### Image section rules
@@ -113,8 +113,8 @@ If the corresponding image file is not found, the server program will look for a
 * If the system default image is not found, look file an image file with the basename "default", inside the "button map_root_directory" folder.  Example: `/home/pi/button_map/default.png`  This is convenient for the overall RetroArch button names: A, B, X, Y, L2, L3 etc.
 * If that file is not found, I have elected a generic image that should be on everyones raspberry pi.
 * If none of the above is found, send a garbage string.  Currently, this crashes the server process.  I could use suggestion on how to make how to make this more stable.
-* Finally: Upon the ending a game, the client instructs the server to display image for the EmulationStation button map.  The file must reside in the "all" directory, and have a basename of "emulation_station".  For Example: `/home/pi/button_map/all/emulation_station.png`
 
+Finally: Upon the ending a game, the client instructs the server to display image for the EmulationStation button map.  The file must reside in the "all" directory, and have a basename of "emulation_station".  For Example: `/home/pi/button_map/all/emulation_station.png`
 
 
 # Installing the software components
