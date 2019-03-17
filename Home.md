@@ -1,5 +1,5 @@
 # Project Goal
-Displaying a visual map or legend of how the hardware control are mapped to in-game actions, on a RetroPie cabinet
+Displaying a visual diagram (or legend) of how the hardware controls (buttons, joysticks, trackballs, spinners, etc) are mapped to the **specific** in-game actions of the **currently selected game**.
 
 # Introduction 
 
