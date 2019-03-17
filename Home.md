@@ -2,7 +2,6 @@
 Displaying a visual diagram (or legend) of how the in-game actions of the **currently selected game** are mapped to the hardware controls (buttons, joysticks, trackballs, spinners, etc).
 
 # Introduction 
-
 The inspiration for this project came out of a desire to improve the user friendliness of my RetroPie arcade cabinet.  
 
 If you want to get started in retro gaming and are new to RetrioPie, I would encourage anyone to visit http://retropie.org.uk  It is an excellent resource.   
@@ -18,7 +17,7 @@ My cabinet is a two player system, with 1 joystick and 6 action buttons per play
 
 As you know, virtually every original arcade cabinet had a unique control layout, with different numbers of buttons. MAME cabinets are already a design compromise with buttons going used in many games.   My first step to improve  user friendliness was to illuminate only the buttons that are active in any given game. I installed LED buttons, and a 16 channel LED driver from [Ultimarc](http://www.ultimarc.com). The software to drive the button LEDs is found here [Poor-man's LEDBlinky with RetroPie and Pac-Drive](https://gist.github.com/savetheclocktower/c7644597c9c4c3990b7fee363d5f03c1).  I recommend doing this as a first step before tackling a project like this.
 
-Next, I wanted an easy way to remind myself **_what buttons cause what action_**, in any given arcade game. For console games, remembering the button functionality is less of an issue. The original consoles systems had fewer buttons, and there is only one controller layout to deal with.
+Next, I wanted an easy way to remind myself **_what buttons cause what action_**, in any given arcade game. For console games, remembering the button functionality is less of an issue. The original consoles systems had fewer buttons, and there is only one controller layout to deal with.  However the project will fully support displaying console system control diagrams to.
 
 Solving this problem for arcade games on multi-game cabinets was the main inspiration of this project. After posting on the RetroPie forums, I was forwarded to an earlier thread with more-or-less the same objective.
 https://retropie.org.uk/forum/topic/21464/show-control-panel-layout-before-game-starts-in-retropie-just-like-arcade1up-does
@@ -27,7 +26,7 @@ This thread has lots of great ideas on how to generate and display the button ma
 # Design Decisions
 There are many decisions that need to be made when crafting a solution.  In general, you have to choose:
 
-### What controls do you want to display
+### Which controls to display
 * Just the buttons?
 * Joysticks too?
 * Trackballs and spinners?
