@@ -79,7 +79,7 @@ The software consist of three main components
 
 Communication between the two RPi's is done by establishing a TCPIP socket between the two computers.  Instructions are sent from main raspberry pi (RPi1) to a server running on the second raspberry pi. (RPi2).  The RPi2 server listens for socket connections, interprets the instructions, take some action, and send an acknowledge message back then client on RPi1.  Note all communication is initiated by the client.  The server only responds to the message, and takes some action. 
 
-### Valid instructions are
+### Valid client instructions
 * "GET"  - which I use for testing. The sever will send a response back the the client "Yo, What's up".
 * "REPEAT some string of text" - Used for testing.  The server will strip the keyword REPEAT, and echo the string that was sent
 * "KILL"- will tell the server process to terminate. 
