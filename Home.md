@@ -17,7 +17,7 @@ My cabinet is a two player system, with 1 joystick and 6 action buttons per play
 
 As you know, virtually every original arcade cabinet had a unique control layout, with different numbers of buttons. MAME cabinets are already a design compromise with buttons going used in many games.   My first step to improve  user friendliness was to illuminate only the buttons that are active in any given game. I installed LED buttons, and a 16 channel LED driver from [Ultimarc](http://www.ultimarc.com). The software to drive the button LEDs is found here [Poor-man's LEDBlinky with RetroPie and Pac-Drive](https://gist.github.com/savetheclocktower/c7644597c9c4c3990b7fee363d5f03c1).  I recommend doing this as a first step before tackling a project like this.
 
-Next, I wanted an easy way to remind myself **_what buttons cause what action_**, in any given arcade game. For console games, remembering the button functionality is less of an issue. The original consoles systems had fewer buttons, and there is only one controller layout to deal with.  However the project will fully support displaying console system control diagrams to.
+Next, I wanted an easy way to remind myself **_what buttons cause what action_**, in any given arcade game. For console games, remembering the button functionality is less of an issue. The original consoles systems had fewer buttons, and there is only one controller layout to deal with.  However the project will also display console system control diagrams.
 
 Solving this problem for arcade games on multi-game cabinets was the main inspiration of this project. After posting on the RetroPie forums, I was forwarded to an earlier thread with more-or-less the same objective.
 https://retropie.org.uk/forum/topic/21464/show-control-panel-layout-before-game-starts-in-retropie-just-like-arcade1up-does
@@ -55,14 +55,13 @@ Your requirements might be different, and there are many different ways to solve
 * Alternatively, a second, much smaller dedicated LCD screen could be used to display the button map. It would not impact the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talented artists than I will ever be. I felt it would be a shame to cover up a portion of their artwork.  This is the route I chose.
 
 # Hardware
-
 My hardware setup consists of two Raspberry Pi devices, each with their own display.  The main RPi runs RetroPie, and drives the large HDMI display in my cabinet.  The buttonMap display is a 5” LCD display driven by a second RPi.  It’s located under the large HDMI monitor, close to my Player1 controls.   Down the road, I might extend the project to include two button map displays, one for each player.
 
 (insert picture of final setup)
 
 (insert closeup of button map)
 
-Initially I thought I could use a single RPi, and have the game run via the HDMI port and also have a static image displayed on the LCD port.   However Raspian only has one frame buffer.  You can drive the HDMI port, or the LCD port, but not both at the same time.  There are workarounds, but they were beyond my experience level. This limtiation is how I arrived at using a second RPi for the button map.
+
 
 # Software Summary 
 
@@ -70,6 +69,8 @@ The software consist of three main components
 1. Something to generate a set of button map images
 1. RPi1 must tell RPi2 what game is playing, and
 1. RPi2 must display the appropriate button map.
+
+Initially I thought I could use a single RPi, and have the game run via the HDMI port and also have a static image displayed on the LCD port.   However Raspian only has one frame buffer.  You can drive the HDMI port, or the LCD port, but not both at the same time. This limtiation is how I arrived at using a second RPi for the button map.
 
 ## 1) Generating a per-game button map that matches the layout of my cabinet’s controls
 (describe the graphic generation process) 
