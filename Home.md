@@ -1,5 +1,5 @@
 # Project Goal
-Displaying a visual diagram (or legend) of how the hardware controls (buttons, joysticks, trackballs, spinners, etc) are mapped to the **specific** in-game actions of the **currently selected game**.
+Displaying a visual diagram (or legend) of how the in-game actions of the **currently selected game** are mapped to the hardware controls (buttons, joysticks, trackballs, spinners, etc).
 
 # Introduction 
 
@@ -52,8 +52,8 @@ Your requirements might be different, and there are many different ways to solve
 * I did not want a “transparent” map to obscure the main game area. 
 
 ## Display Options
-* In order to display a persistent button map **on the main screen**, and not obscure the game play area, the RetroArch overlay is the only place to do it. While RetroArch can display some generic controls over the game video, I didn't find it useful. And RetroArch does not support multiple layers in overlay/bezel area of the screen.
-* Alternatively, a second, much smaller LCD screen could be used to display the button map. It would not impact the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talented artists than I will ever be. I felt it would be a shame to cover up a portion of their artwork.
+* In order to display a persistent button map **on the main screen**, and not obscure the game play area, the RetroArch overlay is the only place. While RetroArch can display some generic controls over the game video, I didn't find it useful. And RetroArch does not support multiple layers in overlay/bezel area of the screen.
+* Alternatively, a second, much smaller dedicated LCD screen could be used to display the button map. It would not impact the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talented artists than I will ever be. I felt it would be a shame to cover up a portion of their artwork.  This is the route I chose.
 
 # Hardware
 
@@ -72,50 +72,51 @@ The software consist of three main components
 1. RPi1 must tell RPi2 what game is playing, and
 1. RPi2 must display the appropriate button map.
 
-## Generating a per-game button map that matches the layout of my cabinet’s controls
+## 1) Generating a per-game button map that matches the layout of my cabinet’s controls
 (describe the graphic generation process) 
 
-## Pi-to-Pi communication
+## 2) Pi-to-Pi communication
 
 Communication between the two RPi's is done by establishing a TCPIP socket between the two computers.  Instructions are sent from main raspberry pi (RPi1) to a server running on the second raspberry pi. (RPi2).  The RPi2 server listens for socket connections, interprets the instructions, take some action, and send an acknowledge message back then client on RPi1.  Note all communication is initiated by the client.  The server only responds to the message, and takes some action. 
+
+The client is a Python script named: `simpleClinet.py`, which runs on RPi1
+The server is a Python script named: `simpleServer.py`, which runs on RPi2
 
 ### Valid client instructions
 * "GET"  - which I use for testing. The sever will send a response back the the client "Yo, What's up".
 * "REPEAT some string of text" - Used for testing.  The server will strip the keyword REPEAT, and echo the string that was sent
 * "KILL"- will tell the server process to terminate. 
-* "PATH system_name rom_basename" - Used for testing. Returns the full pathname of the image file residing on the server.  Note this command does not display the image.
-* "OPEN system_name rom_basename" - This command instructs the server on RPi2 to display the image file returned by the PATH command.
+* "PATH <subdirectory> <rom_basename>" - Used for testing. Returns the full pathname of the image file residing on the server.  Note this command does not display the image.
+* "OPEN <subdirectory> <rom_basename>" - This command instructs the server on RPi2 to display the image file returned by the PATH command.
 * "CLOSE" - This command instucts the server to kill the linux process that is currently displaying an image, but leave the server running.
 
-## Display the corresponding button map
+## 3) Display the corresponding button map
 
 ### Image hierarchy
-Emulation Station establishes a organized directory hierarchy for storing and accessing rom files.  RetroArch also follows an identical directory structure for all overlay files. This project follows a similar directory structure for storing the control-map diagrams.  
-Namely: **button map_root_directory** / **system_name** / **rom_basename**+**image_suffix**
+Emulation Station establishes an organized directory hierarchy for storing and accessing rom files. This project follows a similar directory structure for storing the control-map diagrams.  
 
-For Example on RPi2:  
-`/home/pi/button_map/arcade/pacman.png`  
-`/home/pi/button_map/neogeo/sf2.png`  
-Corresponds the rom being selected in EmulationStation on RPi1:   
+Namely: **button map_root_directory** / **subdirectory** / **rom_basename**+**image_suffix**
+
+For Example: The rom being selected by EmulationStation on RPi1:   
 `/home/pi/RetroPie/roms/arcade/pacman.zip`  
-`/home/pi/RetroPie/neogeo/sf2.zip`  
+Corresponds to the control diagram image on RPi2:  
+`/home/pi/button_map/arcade/pacman.png`  
 
-* The default for the **button map_root_directory** is `/home/pi/button_map`, but the user can change this by editing the `image_dir` variable near the top of the `simpleServer.py` file.
-* The default for the **system_name** will be determined by arguments passed to the run_command-onstart.sh EmulationStation. You must use the same directory structure on the server/RPi2 for images, as the client/RPi1 uses for roms, else the desired image won't be found.
-* The **rom_basename** will be determined by by EmulationStation. It is passed to the run_command-onstart.sh, echo intern call the client program.  Note: I strip off the suffix (.zip, .7x, etc.) inside the run_command-onstart.sh scripts before passing the basename of the rom file to the client program.  The image file on the server must have the exact same basename as the rom, else the desired image won't be found.
-* The default **image_suffix** for the image file is `.png`.  However the user can change this by editing the `image_type` variable near the top of the `simpleServer.py` file. Typical extensions might be: `.jpg`, or `-image.jpg`
+* The default for the **button map_root_directory** is `/home/pi/button_map`.  The user can change this by editing the `image_dir` variable near the top of the `simpleServer.py` file.
+* The **subdirectory** will be determined by EmulationStation.  ES passes the system directory name to the `run_command-onstart.sh` script.   Note: You must use the same directory structure on the server/RPi2 for images, as the client/RPi1 uses for roms, else the desired image won't be found.
+* The **rom_basename** will be determined by EmulationStation. ES passes the rom file name  directory name to `run_command-onstart.sh`,  The suffix (.zip, .7x, etc.) is stripped off, leaving only the basename of the rom. The basename is passed to client.  Note: The image file on the server must have the exact same basename as the rom, else the desired image won't be found.
+* The default **image_suffix** for image files is `.png`.  However the user can change this by editing the `image_type` variable near the top of the `simpleServer.py` script. Other common extensions might be: `.jpg`, or `-image.jpg`
 
-### Image section rules
+### Image selection rules
 
-If the corresponding image file is not found, the server program will look for alternative images.  Here are the search rules:  
+If the corresponding image file is not found, the server program will look for alternative images to use.  Here are the search rules:  
 
-* If the rom-specific image is not found, look file an image file with the basename "default", inside the "system_name" folder.  Example: `/home/pi/button_map/arcade/default.png`  This is convenient for system defaults you have defined in your `/opt/retropie/configs/retroarch/(system_name)/retroarch.cfg` file.
-* If the system default image is not found, look file an image file with the basename "default", inside the "button map_root_directory" folder.  Example: `/home/pi/button_map/default.png`  This is convenient for the overall RetroArch button names: A, B, X, Y, L2, L3 etc.
-* If that file is not found, I have elected a generic image that should be on everyones raspberry pi.
+* If the rom-specific image is not found, look file an image file with the basename "default", inside the same subdirectory.  Example: `/home/pi/button_map/arcade/default.png`  This is convenient for the button mapping console system defined in the `/opt/retropie/configs/retroarch/(system_name)/retroarch.cfg` file.
+* If the system default image is not found, look file an image file with the basename "default", inside the "button map_root_directory" folder.  Example: `/home/pi/button_map/default.png`  This is convenient for the RetroArch button names: A, B, X, Y, L, R etc.
+* If that file is not found, I have selected a generic image that should be on everyone's raspberry pi.
 * If none of the above is found, send a garbage string.  Currently, this crashes the server process.  I could use suggestion on how to make how to make this more stable.
 
-Finally: Upon the ending a game, the client instructs the server to display image for the EmulationStation button map.  The file must reside in the "all" directory, and have a basename of "emulation_station".  For Example: `/home/pi/button_map/all/emulation_station.png`
-
+Finally: Upon the ending a game, the client instructs the server to display the EmulationStation button mapping.  The file must reside in the "all" subdirectory, and have a basename of "emulation_station".  For Example: `/home/pi/button_map/all/emulation_station.png`
 
 # Installing the software components
 
