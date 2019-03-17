@@ -77,13 +77,48 @@ The software consist of three main components
 
 ## Pi-to-Pi communication
 
-(desribe the python client/server, and instruction set)
+Communication between the two RPi's is done by establishing a TCPIP socket between the two computers.  Instructions are sent from main raspberry pi (RPi1) to a server running on the second raspberry pi. (RPi2).  The RPi2 server listens for socket connections, interprets the instructions, take some action, and send an acknowledge message back then client on RPi1.  Note all communication is initiated by the client.  The server only responds to the message, and takes some action. 
+
+### Valid instructions are
+* "GET"  - which I use for testing. The sever will send a response back the the client "Yo, What's up".
+* "REPEAT some string of text" - Used for testing.  The server will strip the keyword REPEAT, and echo the string that was sent
+* "KILL"- will tell the server process to terminate. 
+* "PATH system_name rom_basename" - Used for testing. Returns the full pathname of the image file residing on the server.  Note this command does not display the image.
+* "OPEN system_name rom_basename" - This command instructs the server on RPi2 to display the image file returned by the PATH command.
+* "CLOSE" - This command instucts the server to kill the linux process that is currently displaying an image, but leave the server running.
 
 ## Display the corresponding button map
-(describe the image hierarchy, selection rules)
+
+### Image hierarchy
+Emulation Station establishes a organized directory hierarchy for storing and accessing rom files.  RetroArch also follows an identical directory structure for all overlay files. This project follows a similar directory structure for storing the control-map diagrams.  
+Namely: **button map_root_directory** / **system_name** / **rom_basename**+**image_suffix**
+
+For Example on RPi2:  
+`/home/pi/button_map/arcade/pacman.png`  
+`/home/pi/button_map/neogeo/sf2.png`  
+Corresponds the rom being selected in EmulationStation on RPi1:   
+`/home/pi/RetroPie/roms/arcade/pacman.zip`  
+`/home/pi/RetroPie/neogeo/sf2.zip`  
+
+* The default for the **button map_root_directory** is `/home/pi/button_map`, but the user can change this by editing the `image_dir` variable near the top of the `simpleServer.py` file.
+* The default for the **system_name** will be determined by arguments passed to the run_command-onstart.sh EmulationStation. You must use the same directory structure on the server/RPi2 for images, as the client/RPi1 uses for roms.
+* The **rom_basename** will be determined by the rom name passed to the run_command-onstart.sh by EmulationStation. Note: I strip off the suffix (.zip, .7x, etc.) inside the run_command-onstart.sh scripts before passing the basename of the rom file to the client program.  The images on the server files must begin with exact same basename, else the desired image won't be found.
+* The default **image_suffix** for the image file is `.png`.  However the user can change this by editing the `image_type` variable near the top of the `simpleServer.py` file. Typical extensions might be: `.jpg`, or `-image.jpg`
+
+### Image section rules
+
+If the corresponding image file is not found, the server program will look for alternative images.  Here are the search rules:  
+
+* If the rom-specific image is not found, look file an image file with the basename "default", inside the "system_name" folder.  Example: `/home/pi/button_map/arcade/default.png`  This is convenient for system defaults you have defined in your `/opt/retropie/configs/retroarch/(system_name)/retroarch.cfg` file.
+* If the system default image is not found, look file an image file with the basename "default", inside the "button map_root_directory" folder.  Example: `/home/pi/button_map/default.png`  This is convenient for the overall RetroArch button names: A, B, X, Y, L2, L3 etc.
+* If that file is not found, I have elected a generic image that should be on everyones raspberry pi.
+* If none of the above is found, send a garbage string.  Currently, this crashes the server process.  I could use suggestion on how to make how to make this more stable.
+* Finally: Upon the ending a game, the client instructs the server to display image for the EmulationStation button map.  The file must reside in the "all" directory, and have a basename of "emulation_station".  For Example: `/home/pi/button_map/all/emulation_station.png`
+
+
 
 # Installing the software components
- 
+
 (describe how to obtain my python client/server scripts)
 
 (how install get FBI)
