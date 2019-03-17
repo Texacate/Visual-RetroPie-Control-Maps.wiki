@@ -3,12 +3,12 @@ Displaying a visual diagram (or legend) of how the in-game actions of the **curr
 
 # Table of Contents
 [Introduction](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#design-decisions)  
-[Background](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#background)
-[Design Decisions](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#design-decisions) 
+[Background](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#background)  
+[Design Decisions](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#design-decisions)  
 [Hardware Summary](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#hardware-summary)  
 [Software Summary](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#software-summary)  
 [Installing the software components](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#installing-the-software-components)  
-[Testing and configuration](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#testing-and-configuration)
+[Testing and configuration](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#testing-and-configuration)  
 
 # Introduction 
 The inspiration for this project came out of a desire to improve the user friendliness of my RetroPie arcade cabinet.  
