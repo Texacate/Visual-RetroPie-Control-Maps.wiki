@@ -10,7 +10,6 @@ This project is more advanced, and is not for intended someone new to RetroPie a
 
 Note: This is still a work in progress, but I do have a prototype working. Please send any feedback to <email_addr>.  
 
-
 # Background
 
 My cabinet is a two player system, with 1 joystick and 6 action buttons per player, a track-ball in the center, and pinball buttons on the sides.  At the heart of my system is a Raspberry Pi 3B.
@@ -54,8 +53,10 @@ Your requirements might be different, and there are many different ways to solve
 * In order to display a persistent button map **on the main screen**, and not obscure the game play area, the RetroArch overlay is the only place. While RetroArch can display some generic controls over the game video, I didn't find it useful. And RetroArch does not support multiple layers in overlay/bezel area of the screen.
 * Alternatively, a second, much smaller dedicated LCD screen could be used to display the button map. It would not impact the existing setup or overlay art.  Some of the overlays I have collected are very beautiful, designed by much more talented artists than I will ever be. I felt it would be a shame to cover up a portion of their artwork.  This is the route I chose.
 
+Note: Although this project is intended to display control-map diagrams, it could easily be altered to display a dynamic marquee, box art, flyers, or any number of things.  The software doesn't much care what image it's displaying. 
+
 # Hardware
-My hardware setup consists of two Raspberry Pi devices, each with their own display.  The main RPi runs RetroPie, and drives the large HDMI display in my cabinet.  The buttonMap display is a 5” LCD display driven by a second RPi.  It’s located under the large HDMI monitor, close to my Player1 controls.   Down the road, I might extend the project to include two button map displays, one for each player.
+My hardware setup consists of two Raspberry Pi devices, each with their own display.  The main rRaspberry Pi (RPi1) runs RetroPie, and drives a 28" HDMI display in my cabinet.  The buttonMap display is a 5” LCD display driven by a second Raspberry Pi (RPi2).  It’s located under the large HDMI monitor, close to my Player1 controls.   Down the road, I might extend the project to include multiple button map displays, one for each player.
 
 (insert picture of final setup)
 
@@ -77,18 +78,18 @@ Initially I thought I could use a single RPi, and have the game run via the HDMI
 
 ## 2) Pi-to-Pi communication
 
-Communication between the two RPi's is done by establishing a TCPIP socket between the two computers.  Instructions are sent from main raspberry pi (RPi1) to a server running on the second raspberry pi. (RPi2).  The RPi2 server listens for socket connections, interprets the instructions, take some action, and send an acknowledge message back then client on RPi1.  Note all communication is initiated by the client.  The server only responds to the message, and takes some action. 
+Communication between the two RPi's is done by establishing a TCPIP socket between the two computers.  Instructions are sent by a client running the main raspberry pi (RPi1) to a server running on the second raspberry pi (RPi2).  The server listens for socket connections, interprets the instructions, takes some action, and sends an acknowledge message back to the client.  Note all communication is initiated by the client.  The server only responds to the message, and takes some action. 
 
 The client is a Python script named: `simpleClinet.py`, which runs on RPi1
 The server is a Python script named: `simpleServer.py`, which runs on RPi2
 
 ### Valid client instructions
-* "GET"  - which I use for testing. The sever will send a response back the the client "Yo, What's up".
-* "REPEAT some string of text" - Used for testing.  The server will strip the keyword REPEAT, and echo the string that was sent
-* "KILL"- will tell the server process to terminate. 
+* "GET"  - Used for testing. The sever will send a response back the the client "Yo, What's up".
+* "REPEAT some string of text" - Used for testing.  The server will strip the keyword REPEAT, and echo the string that was sent.
 * "PATH <subdirectory> <rom_basename>" - Used for testing. Returns the full pathname of the image file residing on the server.  Note this command does not display the image.
 * "OPEN <subdirectory> <rom_basename>" - This command instructs the server on RPi2 to display the image file returned by the PATH command.
 * "CLOSE" - This command instucts the server to kill the linux process that is currently displaying an image, but leave the server running.
+* "KILL"- will tell the server process to terminate. 
 
 ## 3) Display the corresponding button map
 
