@@ -80,8 +80,10 @@ Initially I thought I could use a single RPi, and have the game run via the HDMI
 
 Communication between the two RPi's is done by establishing a TCPIP socket between the two computers.  Instructions are sent by a client running the main raspberry pi (RPi1) to a server running on the second raspberry pi (RPi2).  The server listens for socket connections, interprets the instructions, takes some action, and sends an acknowledge message back to the client.  Note all communication is initiated by the client.  The server only responds to the message, and takes some action. 
 
-The client is a Python script named: `simpleClinet.py`, which runs on RPi1
+The client is a Python script named: `simpleClinet.py`, which runs on RPi1  
 The server is a Python script named: `simpleServer.py`, which runs on RPi2
+
+I use python3, however I believe the scripts also work with python2.7  
 
 ### Valid client instructions
 * "GET"  - Used for testing. The sever will send a response back the the client "Yo, What's up".
