@@ -16,7 +16,7 @@ My cabinet is a two player system, with 1 joystick and 6 action buttons per play
 
 As you know, virtually every original arcade cabinet had a unique control layout, with different numbers of buttons. MAME cabinets are already a design compromise with buttons going used in many games.   My first step to improve  user friendliness was to illuminate only the buttons that are active in any given game. I installed LED buttons, and a 16 channel LED driver from [Ultimarc](http://www.ultimarc.com). The software to drive the button LEDs is found here [Poor-man's LEDBlinky with RetroPie and Pac-Drive](https://gist.github.com/savetheclocktower/c7644597c9c4c3990b7fee363d5f03c1).  I recommend doing this as a first step before tackling a project like this.
 
-Next, I wanted an easy way to remind myself **_what buttons cause what action_**, in any given arcade game. For console games, remembering the button functionality is less of an issue. The original consoles systems had fewer buttons, and there is only one controller layout to deal with.  However the project will also display console system control diagrams.
+Next, I wanted an easy way to remind myself **_what buttons cause what action_**, in any given arcade game. For console games, remembering the button functionality is less of an issue. The original consoles systems have fewer buttons, and one controller layout to deal with.  However the project will easily display console diagrams too.
 
 Solving this problem for arcade games on multi-game cabinets was the main inspiration of this project. After posting on the RetroPie forums, I was forwarded to an earlier thread with more-or-less the same objective.
 https://retropie.org.uk/forum/topic/21464/show-control-panel-layout-before-game-starts-in-retropie-just-like-arcade1up-does
@@ -43,7 +43,7 @@ There are many decisions that need to be made when crafting a solution.  In gene
 # The W’s influence the all HowTo decisions.
 
 ## My personal requirements 
-Your requirements might be different, and there are many different ways to solve a problem.  This is just one such way.
+Your requirements might be different, and there's many different ways to solve a problem.  This is just one such way.
 
 * I was concerned mostly with labeling the button actions.
 * I wanted the map to be persistent, yet non-intrusive.  When the game is active, I want to be able to glance at the control map, and ignore it when I don’t need it.
@@ -86,12 +86,12 @@ The server is a Python script named: `simpleServer.py`, which runs on RPi2
 I use python3, however I believe the scripts also work with python2.7  
 
 ### Valid client instructions
-* "GET"  - Used for testing. The sever will send a response back the the client "Yo, What's up".
-* "REPEAT some string of text" - Used for testing.  The server will strip the keyword REPEAT, and echo the string that was sent.
-* "PATH subdirectory rom_basename" - Used for testing. Returns the full pathname of the image file residing on the server.  Note this command does not display the image.
-* "OPEN subdirectory rom_basename" - This command instructs the server on RPi2 to display the image file returned by the PATH command.
-* "CLOSE" - This command instucts the server to kill the linux process that is currently displaying an image, but leave the server running.
-* "KILL"- will tell the server process to terminate. 
+* **"GET"** - Used for testing. The sever will send a response back the the client "Yo, What's up".
+* **"REPEAT some string of text"** - Used for testing.  The server will strip the keyword REPEAT, and echo the string that was sent.
+* **"PATH subdirectory rom_basename"** - Used for testing. Returns the full pathname of the image file residing on the server.  Note this command does not display the image.
+* """OPEN subdirectory rom_basename"** - This command instructs the server on RPi2 to display the image file returned by the PATH command.
+* **"CLOSE" - This command instucts the server to kill the linux process that is currently displaying an image, but leave the server running.
+* **"KILL"**- will tell the server process to terminate. 
 
 ## 3) Display the corresponding button map
 
