@@ -89,9 +89,9 @@ I use python3, however I believe the scripts also work with python2.7
 * **"GET"** - Used for testing. The sever will send a response back the the client "Yo, What's up".
 * **"REPEAT some string of text"** - Used for testing.  The server will strip the keyword REPEAT, and echo the string that was sent.
 * **"PATH subdirectory rom_basename"** - Used for testing. Returns the full pathname of the image file residing on the server.  Note this command does not display the image.
-* """OPEN subdirectory rom_basename"** - This command instructs the server on RPi2 to display the image file returned by the PATH command.
-* **"CLOSE" - This command instucts the server to kill the linux process that is currently displaying an image, but leave the server running.
-* **"KILL"**- will tell the server process to terminate. 
+* **"OPEN subdirectory rom_basename"** - This command instructs the server on RPi2 to display the image file returned by the PATH keyword.
+* **"CLOSE"** - This command instucts the server to kill the linux process that is currently displaying an image, but leave the server running.
+* **"KILL"** - Instruct the server process to terminate. 
 
 ## 3) Display the corresponding button map
 
@@ -105,17 +105,17 @@ For Example: The rom being selected by EmulationStation on RPi1:
 Corresponds to the control diagram image on RPi2:  
 `/home/pi/button_map/arcade/pacman.png`  
 
-* The default for the **button map_root_directory** is `/home/pi/button_map`.  The user can change this by editing the `image_dir` variable near the top of the `simpleServer.py` file.
-* The **subdirectory** will be determined by EmulationStation.  ES passes the system directory name to the `run_command-onstart.sh` script.   Note: You must use the same directory structure on the server/RPi2 for images, as the client/RPi1 uses for roms, else the desired image won't be found.
-* The **rom_basename** will be determined by EmulationStation. ES passes the rom file name  directory name to `run_command-onstart.sh`,  The suffix (.zip, .7x, etc.) is stripped off, leaving only the basename of the rom. The basename is passed to client.  Note: The image file on the server must have the exact same basename as the rom, else the desired image won't be found.
-* The default **image_suffix** for image files is `.png`.  However the user can change this by editing the `image_type` variable near the top of the `simpleServer.py` script. Other common extensions might be: `.jpg`, or `-image.jpg`
+* The default **button map_root_directory** is `/home/pi/button_map`.  If a different directory is desired, edit the `image_dir` variable near the top of the `simpleServer.py` file.
+* The **subdirectory** will be determined by EmulationStation.  ES passes the system directory name to the `run_command-onstart.sh` script. The the subdirectory name is passed to client and finally to the server.  Note: You must use the same directory structure on the server/RPi2 for images, as the client/RPi1 uses for roms, else the desired image won't be found.
+* The **rom_basename** is handled similarly to the subdirectory. ES passes the rom file name to `run_command-onstart.sh` where the suffix (.zip, .7x, etc.) is stripped off, leaving only the basename of the rom. The rom's basename is passed to client and finally to the server.  Note: The image file on the server must have the exact same basename as the rom, else the desired image won't be found.
+* The default **image_suffix** is `.png`.  However the user can change this by editing the `image_type` variable near the top of the `simpleServer.py` script. Other common extensions might be: `.jpg`, or `-image.jpg`
 
 ### Image selection rules
 
 If the corresponding image file is not found, the server program will look for alternative images to use.  Here are the search rules:  
 
-* If the rom-specific image is not found, look file an image file with the basename "default", inside the same subdirectory.  Example: `/home/pi/button_map/arcade/default.png`  This is convenient for the button mapping console system defined in the `/opt/retropie/configs/retroarch/(system_name)/retroarch.cfg` file.
-* If the system default image is not found, look file an image file with the basename "default", inside the "button map_root_directory" folder.  Example: `/home/pi/button_map/default.png`  This is convenient for the RetroArch button names: A, B, X, Y, L, R etc.
+* If the rom-specific image is not found, look file an image file with the basename "default", inside the same subdirectory.  Example: `/home/pi/button_map/arcade/default.png`  This is convenient for console systems like Nintendo, Sega Genesis, etc. or the MAME defaults.
+* If the system default image is not found, look file an image file with the basename "default", inside the "button map_root_directory" folder.  Example: `/home/pi/button_map/default.png`  This is convenient for the generic RetroArch button names: A, B, X, Y, L, R etc.
 * If that file is not found, I have selected a generic image that should be on everyone's raspberry pi.
 * If none of the above is found, send a garbage string.  Currently, this crashes the server process.  I could use suggestion on how to make how to make this more stable.
 
