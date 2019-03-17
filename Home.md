@@ -88,8 +88,8 @@ I use python3, however I believe the scripts also work with python2.7
 ### Valid client instructions
 * "GET"  - Used for testing. The sever will send a response back the the client "Yo, What's up".
 * "REPEAT some string of text" - Used for testing.  The server will strip the keyword REPEAT, and echo the string that was sent.
-* "PATH <subdirectory> <rom_basename>" - Used for testing. Returns the full pathname of the image file residing on the server.  Note this command does not display the image.
-* "OPEN <subdirectory> <rom_basename>" - This command instructs the server on RPi2 to display the image file returned by the PATH command.
+* "PATH subdirectory rom_basename" - Used for testing. Returns the full pathname of the image file residing on the server.  Note this command does not display the image.
+* "OPEN subdirectory rom_basename" - This command instructs the server on RPi2 to display the image file returned by the PATH command.
 * "CLOSE" - This command instucts the server to kill the linux process that is currently displaying an image, but leave the server running.
 * "KILL"- will tell the server process to terminate. 
 
