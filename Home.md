@@ -24,7 +24,7 @@ Solving this problem for arcade games on multi-game cabinets was the main inspir
 https://retropie.org.uk/forum/topic/21464/show-control-panel-layout-before-game-starts-in-retropie-just-like-arcade1up-does
 This thread has lots of great ideas on how to generate and display the button mapping.    
 
-# Decision
+# Design Decisions
 There are many decisions that need to be made when crafting a solution.  In general, you have to choose:
 
 ### What controls do you want to display
