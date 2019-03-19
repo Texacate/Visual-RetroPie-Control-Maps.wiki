@@ -140,7 +140,7 @@ TIPS
 
 ### ImageMagic
 
-ImageMagic is the scriptable image editor, used to build up the final image, from all the pieces (background image, button images, logo image, and text labels).  Tt is downloadable for various OS's from: https://imagemagick.org
+ImageMagic is the scriptable image editor, used to build up the final image, from all the pieces (background image, button images, logo image, and text labels).  It's downloadable for various OS's from: https://imagemagick.org
 
 This wiki is not intended to be a tutorial on ImageMagic.  However I used the following features quite a lot:
 
