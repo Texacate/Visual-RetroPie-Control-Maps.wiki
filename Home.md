@@ -1,5 +1,7 @@
 # Project Goal
 Displaying a visual diagram (or legend) of how the in-game actions of the **currently selected game** are mapped to the hardware controls (buttons, joysticks, trackballs, spinners, etc) on my control panel.  
+![Asteroids ](https://github.com/Texacate/Visual-RetroPie-Control-Maps/blob/master/arcade/asteroid.png?raw=true)
+
 
 Note: Although this project is intended to display control-map diagrams, it could easily be altered to display a dynamic marquee, box art, flyers, or any number of things.  The software doesn't much care what image it's displaying. 
 
