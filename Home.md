@@ -108,15 +108,14 @@ OPERATION
 * If there is a match, the script parses the line and associates each of 6 buttons with the corresponding action text.   The script then begins composing the image.    If there is an action for the button, we use a green button icon, and write the action text over the button in ComicSansMGS font.     If there is no text for a button, we assume the button isn’t used in the game, and we used a darkened button icon.   
 * The background image, and all the button images can be found in the `./src` directory.  The use can customize these images, or ad new buttons icons, as desired,  match your MAME cabinet.
 * Next the script searches for a logo image in the `./wheel` directory.  If it finds one, it sizes it properly, and overlays that image onto the composite image.  If it does does find a logo image, it write the basename  at the top of the image in Arial font.
+* The last thing the script does is downsize the final composites image, and save it in the directory:  `./arcade`.  
 
-The image composition is all done in high resolution, to retain image quality. The last thing the script does is downsize the final composites image, and save it in the directory:  `./arcade`.  The default finale image resolution is 800x480 to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match. 1024x768, 960x720, etc.  
-
-LIMITAIONS  
-Currently, `button_map.sh` assumes your control panel has a 2x3 button layout of:  
+TIPS AND LIMITATIONS  
+* Currently, `button_map.sh` assumes your control panel has a 2x3 button layout of:  
 `Y X L`  
 `B A R`   
-
-The script works well in a Mac/OSX terminal, and should work in the linux shell too.  It probably works with Windows, if you have support for a bash shell.  **NOTE: I have not tested this in Windows.**. 
+* The script works well in a Mac/OSX terminal, and should work in the linux shell too.  It probably works with Windows, if you have support for a bash shell.  **NOTE: I have not tested this in Windows.**.  
+* The image composition is all done in high resolution, to retain image quality. The finale image resolution is 800x480 save SD card space, and to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match. 1024x768, 960x720, etc. 
 
 ### keylayout.txt
 Is a text database that associates the basename of a rom/game with a set of text strings become the button labels in the final image.  This file is read  by the `button_map.sh` script, and should contains one line for every file image you want to generate.   
@@ -136,7 +135,7 @@ NOTES:
 `asteroid|Hyperspace||||Thrust|Fire `
 
 TIPS  
-It is best to keep the button-action text as short as possible. A single word is preferred.  Currently the script does not adjust the font size, and you could easily wind up with overlapping text if you use a lot of characters. Perhaps an enhancement for the future...
+* It is best to keep the button-action text as short as possible. A single word is preferred.  Currently the script does not adjust the font size, and you could easily wind up with overlapping text if you use a lot of characters. Perhaps an enhancement for the future...   
 
 ### ImageMagic
 
@@ -154,7 +153,7 @@ The pair of signed integers forms an X,Y offset.  It moves the image slightly up
 * -annotate (which is always followed by a pair signed integer numbers, bunched up together form one string).  -annotate does for text strings, what -geometry does for images.  It works in conjunction with the -gravity switch to fine tune where the text will end up.  
 
 
-## 2) Pi-to-Pi communication
+## Pi-to-Pi communication
 
 Communication between the two RPi's is done by establishing a TCPIP socket between the two computers.  Instructions are sent by a client running the main raspberry pi (RPi1) to a server running on the second raspberry pi (RPi2).  The server listens for socket connections, interprets the instructions, takes some action, and sends an acknowledge message back to the client.  Note all communication is initiated by the client.  The server only responds to the message, and takes some action. 
 
