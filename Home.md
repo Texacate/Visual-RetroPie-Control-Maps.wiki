@@ -118,9 +118,9 @@ TIPS AND LIMITATIONS
 * The image composition is all done in high resolution, to retain image quality. The finale image resolution is 800x480 save SD card space, and to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match. 1024x768, 960x720, etc. 
 
 ### keylayout.txt
-Is a text database that associates the basename of a rom/game with a set of text strings become the button labels in the final image.  This file is read  by the `button_map.sh` script, and should contains one line for every file image you want to generate.   
+`keylayout.txt` is a simple text database that associates the basename of a rom/game with a set of text strings that will become the button labels in the final button map image.  This file is read  by the `button_map.sh` script, and should contain one line for every file image you want to generate.   
 
-Each field is separated by the vertical bar ( `|` )  character.  It is analogous to a CSV database file where the fields are separated by commas.  The order of the fields are in the same order at the buttons layout. IE: B,A,R,Y,X,L. 
+Each field is separated by the vertical bar ( `|` )  character.  It is analogous to a CSV database file where the fields are separated by commas.  The order of the fields are B,A,R,Y,X,L. 
 
 Example contents of keylayout.txt:
 `#BASENAME OF ROM|Button B|Button A|Button R|Button Y|Button X|Button L `  
@@ -129,10 +129,9 @@ Example contents of keylayout.txt:
 `pacman|Speed`  
 
 NOTES:
-* The fields may contain spaces or other special characters if desired, (just avoid the vertical bar character). * It does much matter if the file contains lines you will never use. like the first line that describes was each field does.  All lines are ignored except for the one matched.
-* If your game has one or two buttons, you do not have to use all 6 field separators.
-* If your game does not use some of the buttons, and you need to skip over some buttons, put two or more vertical bar characters next to each other to indicate the used buttons. Example: on my cabinet, for Asteroids, I have custom mapped right hand buttons to mimic (as closely as possible) to the original Asteroids arcade cabinet’s control panel layout.
-`asteroid|Hyperspace||||Thrust|Fire `
+* The fields may contain spaces or other special characters if desired, (just avoid the vertical bar character). * It does much matter if the file contains lines you will never use, ike the first line that describes the  field order.  All lines are ignored except for the one matched.
+* If your game has only one or two buttons, you do not have to specify all 6 field separators ASSUMING you need just the first two (B and A) buttons in the list.
+* If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more vertical bar characters next to each other to indicate the used buttons. Example: on my cabinet, for Asteroids, I have custom mapped right hand buttons to B, X, and L to mimic (as closely as possible) the layout an original Asteroids cabinet.  Buttons Y, A, and R do not get used.
 
 TIPS  
 * It is best to keep the button-action text as short as possible. A single word is preferred.  Currently the script does not adjust the font size, and you could easily wind up with overlapping text if you use a lot of characters. Perhaps an enhancement for the future...   
