@@ -122,7 +122,7 @@ TIPS AND LIMITATIONS
 
 Each field is separated by the vertical bar ( `|` )  character.  It is analogous to a CSV database file where the fields are separated by commas.  The order of the fields are B,A,R,Y,X,L. 
 
-Example contents of keylayout.txt:
+Example contents of keylayout.txt:  
 `#BASENAME OF ROM|Button B|Button A|Button R|Button Y|Button X|Button L `  
 `default|B|A|R|Y|X|L`  
 `asteroid|Hyperspace||||Thrust|Fire`  
