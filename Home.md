@@ -94,48 +94,49 @@ This section covers the scripts, directories and software the generates, for eve
 
 ### button_map.sh
 
-button_map.sh is a BASH shell script that does the all work to generate a custom image. However is is simple to use.  It generates a single button map at at time and the script accepts only one argument: The basename of the image to be created.  Note, this should be the exact same basename as the rom been selected by Emulation Station.   
+USAGE  
+**button_map.sh** is a BASH shell script that does the all work to generate a custom image.  It generates a single button map at at time, and the script accepts only one argument. Namely: The basename of the image to be created.  Note, this should be the exact same basename as the rom been selected by Emulation Station.   
 
-For example, to generate an button map for Asteroids (rom name: ateriod.zip), one issues the command: 
+For example, to generate a button map for Asteroids (rom name: ateriod.zip), 
+One issues the command: 
 `./button_map.sh asteroid`
 
-The generated default image type will be `.png`, and it will be place in the directory `./arcade`.  
+The generated image type will be `.png` by default, and it will be place in the directory `./arcade`.  
 
-The first thing the script does is search the `keylayout.txt` data file, looking for a line that matches the command argument you gave to script.  If, after searching the entire  keylayout.txt file, a matching line is not found, it simply prints an error message, to screen and the script terminates.  The format of the keylayout.txt data is described in the next section
+OPERATION  
+* The first thing the script does is search the `keylayout.txt` data file, looking for a line that matches the command argument you gave to script.  If, after searching the entire keylayout.txt file, a matching line is not found, it simply prints an error message to screen, and the script terminates.  The format of the keylayout.txt data is described in the next section.
+* If there is a match, the script parses the line and associates each of 6 buttons with the corresponding action text.   The script then begins composing the image.    If there is an action for the button, we use a green button icon, and write the action text over the button in ComicSansMGS font.     If there is no text for a button, we assume the button isn’t used in the game, and we used a darkened button icon.   
+* The background image, and all the button images can be found in the `./src` directory.  The use can customize these images, or ad new buttons icons, as desired,  match your MAME cabinet.
+* Next the script searches for a logo image in the `./wheel` directory.  If it finds one, it sizes it properly, and overlays that image onto the composite image.  If it does does find a logo image, it write the basename  at the top of the image in Arial font.
 
-If there is a match, the script parses the line and associates each of the 6  buttons with the corresponding action text.   The script then begin composing the image.   I if there is no text for a button, we assume the button isn’t used in the game, and we used a darkened button icon.   If there is an action for the button, we use a green, lit-up, button icon, and write the action text over the button in ComicSansMGS font.     
+The image composition is all done in high resolution, to retain image quality. The last thing the script does is downsize the final composites image, and save it in the directory:  `./arcade`.  The default finale image resolution is 800x480 to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match. 1024x768, 960x720, etc.  
 
-The background image, and all the button images can be found in the `./src` directory 
-
-Next the script searches for a logo image in the `./wheel` directory.  If it finds one, it sizes it properly, and overlays that image onto the composite image.  If it does does find a logo image, it write the basename  at the top of the image in Arial font.
-
-The image composition is all done in high resolution, to retain image quality. The last thing the script does is downsize the final composites image, and save it in the directory:  `./arcade`.  The default finale image resolution is 800x480 to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match. 1024x768, 960x720, etc.
-
-**LIMITAIONS / ASSUMPTIONS**
-
+LIMITAIONS  
 Currently, `button_map.sh` assumes your control panel has a 2x3 button layout of:  
-`Y X L`
-`B A R`
+`Y X L`  
+`B A R`   
 
-The script works well in a Mac/OSX terminal, and should work in the linux shell too.  It probably works with Windows, if you have a support for a bash shell.  **NOTE: I have not tested this in Windows.**
+The script works well in a Mac/OSX terminal, and should work in the linux shell too.  It probably works with Windows, if you have support for a bash shell.  **NOTE: I have not tested this in Windows.**. 
 
 ### keylayout.txt
 Is a text database that associates the basename of a rom/game with a set of text strings become the button labels in the final image.  This file is read  by the `button_map.sh` script, and should contains one line for every file image you want to generate.   
 
 Each field is separated by the vertical bar ( `|` )  character.  It is analogous to a CSV database file where the fields are separated by commas.  The order of the fields are in the same order at the buttons layout. IE: B,A,R,Y,X,L. 
 
+Example contents of keylayout.txt:
+`#BASENAME OF ROM|Button B|Button A|Button R|Button Y|Button X|Button L `  
+`default|B|A|R|Y|X|L`  
+`asteroid|Hyperspace||||Thrust|Fire`  
+`pacman|Speed`  
 
-Example contents:
-`BASENAME_OF_ROM|Button_B_text|Button_A_text|Button_R_Text|Button_Y_txt|Button_X_text|Button_L_text`
-
-
-The fields may contain spaces or other special characters if desired, (just avoid the vertical bar character) 
-
-If your game does not use some of the buttons, just put two vertical bar characters next to each other to indicate that button is used.  See my example for the game Asteroids, where I have mapped three right hand side set of 6 buttons to mimic (as closely as possible) to the original Asteroids arcade cabinet’s control panel layout.
-
+NOTES:
+* The fields may contain spaces or other special characters if desired, (just avoid the vertical bar character). * It does much matter if the file contains lines you will never use. like the first line that describes was each field does.  All lines are ignored except for the one matched.
+* If your game has one or two buttons, you do not have to use all 6 field separators.
+* If your game does not use some of the buttons, and you need to skip over some buttons, put two or more vertical bar characters next to each other to indicate the used buttons. Example: on my cabinet, for Asteroids, I have custom mapped right hand buttons to mimic (as closely as possible) to the original Asteroids arcade cabinet’s control panel layout.
 `asteroid|Hyperspace||||Thrust|Fire `
 
-Note: It is best to keep the button-action text as short as possible. A single word is preferred.  Currently the script does not adjust the font size for long strings, and you could easily wind up with overlapping text.  Perhaps an enhancement for the future...
+TIPS  
+It is best to keep the button-action text as short as possible. A single word is preferred.  Currently the script does not adjust the font size, and you could easily wind up with overlapping text if you use a lot of characters. Perhaps an enhancement for the future...
 
 ### ImageMagic
 
