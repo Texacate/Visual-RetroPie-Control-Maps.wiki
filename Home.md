@@ -76,8 +76,82 @@ The software consist of three main components
 
 Initially I thought I could use a single RPi, and have the game run via the HDMI port and also have a static image displayed on the LCD port.   However Raspian only has one frame buffer.  You can drive the HDMI port, or the LCD port, but not both at the same time. This limtiation is how I arrived at using a second RPi for the button map.
 
-## 1) Generating a per-game button map that matches the layout of my cabinet’s controls
-(describe the graphic generation process) 
+## Generating a per-game button map image
+
+This section covers the scripts, directories and software the generates, for ever game, a custom diagram that matches the layout of the user's control panel, and the controls active in that game.  Generating the button map images has four main components;
+
+* Some notes on the scriptable image editing program named ImageMagic
+* A simple txt database `keylaout.txt`, which  associates the basename of a rom/game with a set of text strings to  describe button actions.
+* A shell script named: `button_map.sh` that ties of the above together
+* A set of directories/folders were the action takes place.
+
+### Directory structure for building button images
+
+* **./SRC** - A `./src` directory is provided.  It contains a black background image, and small set of arcade button image files, used to compose the final button map image.
+* **./TMP** - The `./tmp` directory is where all the intermediate images are kept during the compositing steps.  
+* **./ARCADE** - The `./arcade` directory is where the final button map images will be placed.  
+* **./WHEEL** - The `./wheel` directory should contain a set of **optional** game logo images, which can be included the final button map image These logo files are not required, but it goes a long way to make the final image to make it look nice.  
+
+### button_map.sh
+
+button_map.sh is a BASH shell script that does the all work to generate a custom image. However is is simple to use.  It generates a single button map at at time and the script accepts only one argument: The basename of the image to be created.  Note, this should be the exact same basename as the rom been selected by Emulation Station.   
+
+For example, to generate an button map for Asteroids (rom name: ateriod.zip), one issues the command: 
+`./button_map.sh asteroid`
+
+The generated default image type will be `.png`, and it will be place in the directory `./arcade`.  
+
+The first thing the script does is search the `keylayout.txt` data file, looking for a line that matches the command argument you gave to script.  If, after searching the entire  keylayout.txt file, a matching line is not found, it simply prints an error message, to screen and the script terminates.  The format of the keylayout.txt data is described in the next section
+
+If there is a match, the script parses the line and associates each of the 6  buttons with the corresponding action text.   The script then begin composing the image.   I if there is no text for a button, we assume the button isn’t used in the game, and we used a darkened button icon.   If there is an action for the button, we use a green, lit-up, button icon, and write the action text over the button in ComicSansMGS font.     
+
+The background image, and all the button images can be found in the `./src` directory 
+
+Next the script searches for a logo image in the `./wheel` directory.  If it finds one, it sizes it properly, and overlays that image onto the composite image.  If it does does find a logo image, it write the basename  at the top of the image in Arial font.
+
+The image composition is all done in high resolution, to retain image quality. The last thing the script does is downsize the final composites image, and save it in the directory:  `./arcade`.  The default finale image resolution is 800x480 to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match. 1024x768, 960x720, etc.
+
+**LIMITAIONS / ASSUMPTIONS**
+
+Currently, `button_map.sh` assumes your control panel has a 2x3 button layout of:  
+`Y X L`
+`B A R`
+
+The script works well in a Mac/OSX terminal, and should work in the linux shell too.  It probably works with Windows, if you have a support for a bash shell.  **NOTE: I have not tested this in Windows.**
+
+### keylayout.txt
+Is a text database that associates the basename of a rom/game with a set of text strings become the button labels in the final image.  This file is read  by the `button_map.sh` script, and should contains one line for every file image you want to generate.   
+
+Each field is separated by the vertical bar ( `|` )  character.  It is analogous to a CSV database file where the fields are separated by commas.  The order of the fields are in the same order at the buttons layout. IE: B,A,R,Y,X,L. 
+
+
+Example contents:
+`BASENAME_OF_ROM|Button_B_text|Button_A_text|Button_R_Text|Button_Y_txt|Button_X_text|Button_L_text`
+
+
+The fields may contain spaces or other special characters if desired, (just avoid the vertical bar character) 
+
+If your game does not use some of the buttons, just put two vertical bar characters next to each other to indicate that button is used.  See my example for the game Asteroids, where I have mapped three right hand side set of 6 buttons to mimic (as closely as possible) to the original Asteroids arcade cabinet’s control panel layout.
+
+`asteroid|Hyperspace||||Thrust|Fire `
+
+Note: It is best to keep the button-action text as short as possible. A single word is preferred.  Currently the script does not adjust the font size for long strings, and you could easily wind up with overlapping text.  Perhaps an enhancement for the future...
+
+### ImageMagic
+
+ImageMagic is the scriptable image editor, used to build up the final image, from all the pieces (background image, button images, logo image, and text labels).  Tt is downloadable for various OS's from: https://imagemagick.org
+
+This wiki is not intended to be a tutorial on ImageMagic.  However I used the following features quite a lot:
+
+When placing the button and logo images into the backgrounders image, or placing text,  I make a lot of use of the following three options:
+* -gravity ( which is immediately followed by: north, south, east, west, northwest, northeast, southeast, or southwest).
+-Example: -gravity south
+This places button image at the bottom center of the background image.
+* -geometry (which is always followed by a pair signed integer numbers, bunched up together form one string).  
+Example:  -geometry +50+100.  
+The pair of signed integers forms an X,Y offset.  It moves the image slightly up, down, left or right from the spot that the -gravity switch placed it initially.  In the above example, +50 means move the image to the right by 50 pixels, and +100 upwards by 100 pixels.  It gets slightly confusing because if  you use -gravity north to initially place the image at center-top, then +100 would mean to move the image downwards by 100 pixels!
+* -annotate (which is always followed by a pair signed integer numbers, bunched up together form one string).  -annotate does for text strings, what -geometry does for images.  It works in conjunction with the -gravity switch to fine tune where the text will end up.  
+
 
 ## 2) Pi-to-Pi communication
 
