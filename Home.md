@@ -91,9 +91,9 @@ This section covers the scripts, directories and software the generates, for eve
 ### Directory structure for building button images
 
 * **./SRC** - A `./src` directory is provided.  It contains a black background image, and small set of arcade button image files, used to compose the final button map image.
-* **./TMP** - The `./tmp` directory is where all the intermediate images are kept during the compositing steps.  
-* **./ARCADE** - The `./arcade` directory is where the final button map images will be placed.  
-* **./WHEEL** - The `./wheel` directory should contain a set of **optional** game logo images, which can be included the final button map image These logo files are not required, but it goes a long way to make the final image to make it look nice.  
+* **./TMP** - The `./tmp` directory is where all the intermediate images are kept during the compositing steps. Images that do not have corresponding button data end up in here. 
+* **./ARCADE** - The `./arcade` directory is where the final button map images will be placed.  Warning: This should **not** be the same directory where you keep your rom .zip files!  
+* **./WHEEL** - The `./wheel` directory should contain a set of **optional** game logo images, which can be included the final button map image These logo files are not required, but it goes a long way to make the final image look nice.  
 
 ### button_map.sh
 
