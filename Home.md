@@ -217,6 +217,14 @@ Finally: Upon the ending a game, the client instructs the server to display the 
 
 # Installing the software components
 
+##  For users who are only interested in the image creation died of this project:
+1. get a copy of the project files  
+Click on the [Clone or Download] link, and then select [Download ZIP].  Unpack this somewhere on you computer.
+1. Download/Intall ImageMagick. See [ImageMagick](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#imagemagick) section above.
+1. You may need to make the button_map.sh script executable. `chmod +x button_map.sh`
+1. Build you first image  `./button_map.sh 88games`
+
+
 (describe how to obtain my python client/server scripts)
 
 (how install get FBI)
