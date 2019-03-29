@@ -138,7 +138,7 @@ NOTES:
 * If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the used buttons. Example: on my cabinet, for Asteroids, I have custom mapped right hand buttons to B, X, and L to mimic (as closely as possible) the layout an original Asteroids cabinet.  Buttons Y, A, and R do not get used.
 
 TIPS  
-* It is best to keep the button-action text as short as possible. A single word is preferred.  Currently the script does not adjust the font size, and you could easily wind up with overlapping text if you use a lot of characters. Perhaps an enhancement for the future...   
+* It is best to keep the button-action text as short as possible. A single word is preferred. The script will adjust the font size, but the text can get small for lengthy labels.  
 
 ### ImageMagic
 
