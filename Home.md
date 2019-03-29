@@ -82,7 +82,7 @@ Initially I thought I could use a single RPi, and have the game run via the HDMI
 
 This section covers the scripts, directories and software the generates a custom diagram that matches the layout of the user's control panel.  Generating the button map images has five main components;
 
-* Some notes on the scriptable image editing program named ImageMagic
+* Some notes on the scriptable image editing program named ImageMagick
 * A simple txt database `button_map.csv`, which associates the basename of a rom/game with a set of text strings to describe button actions.
 * A database of parent/clone rom names.  `mame2003-plus.csv`  
 * A shell script named: `button_map.sh` that ties of the above together
@@ -146,7 +146,7 @@ TIPS
 ### mame2003-plus.csv  
 This is a text database the associates parent and clone roms.  It is used when a button map image for a clone is desired, but only the button label data available is that of the parent rom.
 
-### ImageMagic
+### ImageMagick
 
 ImageMagic is the scriptable image editor, used to build up the final image, from all the pieces (background image, button images, logo image, and text labels).  It's downloadable for various OS's from: https://imagemagick.org
 
