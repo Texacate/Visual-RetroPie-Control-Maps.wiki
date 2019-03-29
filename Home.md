@@ -108,11 +108,11 @@ The generated image type will be `.png` by default, and it will be place in the 
 
 OPERATION  
 * The first thing the script does is attempt to determine of a rom is a parent or clone rom. Button labels from the parent are used when there is not clone-specific button label data.
-* Next the script will search the `button_map.csv` data file, looking for a line that matches the command argument you gave to script. It here is no matching data, the script creates a place holder image in the tmp directory.
-* If there is a match, the script parses the line and associates each of 6 buttons with the corresponding action text.  The script then begins composing the image. For active buttons, a green button icon is drawn, and the button is labeled. If there is no text for a button, we assume the button isn’t used in the game, and we used a darkened button icon.   
-* The background image, and all the button images can be found in the `./src` directory.  The user can customize these images, or add new buttons icons, as desired,  match your MAME cabinet.
-* Next the script searches for a logo image in the `./wheel` directory.  If one is available, it sizes it properly, and overlays that image onto the composite image.  If it does does find a logo image, it write the basename  at the top of the image.
-* The last thing the script does is downsize the final composites image, and save it in the directory:  `./arcade`.  
+* Next the script will search the `button_map.csv` data file, looking for a line that matches the command argument you gave to script. If no data is found, the script generates a place holder image in the `./tmp` directory.
+* If there is a match, the line gets parsed, associating each active button with its corresponding action text.  The script then begins composing the image. For active buttons, a green button icon is drawn, and the button is labeled. If there is no text for a button, we assume the button isn’t used in the game, and draw a darkened button icon.   
+* The background image, and all the button images can be found in the `./src` directory.  The user can customize these images, or add new buttons icons, as desired, to match your MAME cabinet.
+* Next the script searches for a logo image in the `./wheel` directory.  If one is available, it sizes it properly, and overlays that image onto the composite image.  If a logo image is not found, the rom name is written along the top instead.
+* The last thing the script does is downsize the final composite image, and saves it in the `./arcade` directory.  
 
 TIPS AND LIMITATIONS  
 * Currently, `button_map.sh` assumes your control panel has a 2x3 button layout of:  
