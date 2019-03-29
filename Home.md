@@ -161,11 +161,11 @@ Example:  -geometry +50+100.
 The pair of signed integers forms an X,Y offset.  It moves the image slightly up, down, left or right from the spot that the -gravity switch placed it initially.  In the above example, +50 means move the image to the right by 50 pixels, and +100 upwards by 100 pixels.  It gets slightly confusing because if  you use -gravity north to initially place the image at center-top, then +100 would mean to move the image downwards by 100 pixels!
 * -annotate (which is always followed by a pair signed integer numbers, bunched up together form one string).  -annotate does for text strings, what -geometry does for images.  It works in conjunction with the -gravity switch to fine tune where the text will end up.  
 
-**Installing Image Magic on the Raspberry Pi**  
+**Installing ImageMagic on the Raspberry Pi**  
 `sudo apt-get update`  
 `sudo apt-get install imagemagick`  
 
-**Installing Image Magic on the Mac OSX**  
+**Installing ImageMagic on the Mac OSX**  
 Follow the instructions at https://www.imagemagick.org/script/download.php  
 Then edit following line in the `findCurrentOSType` function, inside the `button_map.sh` script.  
   `export MAGICK_HOME="$HOME/Documents/Hobby/Arcade/ImageMagick-7.0.8`
