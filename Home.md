@@ -98,13 +98,13 @@ This section covers the scripts, directories and software the generates a custom
 ### button_map.sh
 
 USAGE  
-**button_map.sh** is a BASH shell script that does the all work to generate a custom image.  It generates a single button map at at time, and the script accepts only one argument. Namely: The basename of the image to be created.  Note, this should be the exact same basename as the rom been selected by Emulation Station.   
+**button_map.sh** is a BASH shell script that does the all work to generate a custom image.  It generates a single image at a time, and the script accepts only one argument. Namely: The basename of the image to be created.  Note, this should be the exact same basename as the rom file being selected by EmulationStation.   
 
 For example, to generate a button map for Asteroids (rom name: ateriod.zip), 
-One issues the command: 
-`./button_map.sh asteroid`
-
-The generated image type will be `.png` by default, and it will be place in the directory `./arcade`.  
+One issues the command:  
+  `./button_map.sh asteroid`
+The generated image type will be `.png` by default  
+and it will be place in the directory `./arcade`.  
 
 OPERATION  
 * First the script determines if a rom is a parent or clone rom. Button labels from the parent are used when there is no clone-specific button label data.
@@ -119,7 +119,7 @@ TIPS AND LIMITATIONS
 `Y X L`  
 `B A R`
 * The script works well in a Mac/OSX, and Linux terminals. **NOTE: I have not tested this in Windows.**.  
-* The image composition is all done in high resolution, to retain image quality. The finale image resolution is 800x480 save SD card space, and to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match.
+* The image composition is all done in high resolution, to retain image quality. Then finale image is downsized to 800x480. This is resolution of the dedicated LCD display hardware I’m using my build. If you are using the images as a game launch image, it would make sense to change the resolution to 1920x1080 or whatever to match your display.
 
 ### button_map.csv
 `button_map.csv` is a simple text database that associates the basename of a rom/game with a set of text strings that will become the button labels in the final button map image.  This file is read  by the `button_map.sh` script, and should contain one line for every file image you want to generate.   
