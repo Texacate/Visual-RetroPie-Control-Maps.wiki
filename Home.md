@@ -216,18 +216,38 @@ If the corresponding image file is not found, the server program will look for a
 Finally: Upon the ending a game, the client instructs the server to display the EmulationStation button mapping.  The file must reside in the "all" subdirectory, and have a basename of "emulation_station".  For Example: `/home/pi/button_map/all/emulation_station.png`
 
 # Installing the software components
+1. Get a copy of the project files. From the [Code] tab at the top of this, Click on the green [Clone or Download] button, athen select [Download ZIP].  Unpack this somewhere on your computer.
+1. Download/Install ImageMagick. See [ImageMagick](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#imagemagick) section above.
+1. You may need to make the button_map.sh script executable.  
+`chmod +x button_map.sh`
+1. Build your first image  
+`./button_map.sh 88games`
+1. See the [Testing and configuration](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#testing-and-configutaion) section below.
 
-##  For users who are only interested in the image creation died of this project:
-1. get a copy of the project files  
-Click on the [Clone or Download] link, and then select [Download ZIP].  Unpack this somewhere on you computer.
-1. Download/Intall ImageMagick. See [ImageMagick](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#imagemagick) section above.
-1. You may need to make the button_map.sh script executable. `chmod +x button_map.sh`
-1. Build you first image  `./button_map.sh 88games`
+##  For users interested only in image creation:
+You may ignore or delete the following files:
+* simpleServer.py and simpleClient.py 
+* run_command_on-start, run_command-onend.sh
 
+##  For users who want the images to display on a separate raspberry pi
 
-(describe how to obtain my python client/server scripts)
+### On the secondary RPi
+1. Install FBI.  This is a comamnd line utility that display images to the raspberry pi's frame buffer.  
+`sudo apt-get update`  
+`sudo apt-get fbi`  
+1. Copy the images files to `/home/pi/button_images/arcade`  
+1. Copy the server Python script to `/home/pi/bin/simpleServer.py`  
+1. Start the server  
+`cd /home/pi/bin`  
+`python3 ./simpleServer.py > /dev/null &`  
+`exit`  
 
-(how install get FBI)
+### On the primary RPi
+1. Copy the client Python script to `/home/pi/bin/simpleClient.py`  
+1. Check to see if the run_comand files already exist:  
+`ls /opt/retropie/configs/all/run_command-on*.sh`  
+1. If they already exist, you will have to edit them and append commands inside my versions.  
+1. Else copy both files files to `/opt/retropie/configs/all/.`  Emulation Station will execute these scripts just prior to launching a game, and just after exiting a game.  
 
 (how to set up a daemon on RPi2 to auto-run the server)
 
