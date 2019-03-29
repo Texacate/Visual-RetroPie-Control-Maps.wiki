@@ -120,21 +120,22 @@ TIPS AND LIMITATIONS
 * The script works well in a Mac/OSX terminal, and should work in the linux shell too.  It probably works with Windows, if you have support for a bash shell.  **NOTE: I have not tested this in Windows.**.  
 * The image composition is all done in high resolution, to retain image quality. The finale image resolution is 800x480 save SD card space, and to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match. 1024x768, 960x720, etc. 
 
-### keylayout.txt
-`keylayout.txt` is a simple text database that associates the basename of a rom/game with a set of text strings that will become the button labels in the final button map image.  This file is read  by the `button_map.sh` script, and should contain one line for every file image you want to generate.   
+### button_map.csv
+`button_map.csv` is a simple text database that associates the basename of a rom/game with a set of text strings that will become the button labels in the final button map image.  This file is read  by the `button_map.sh` script, and should contain one line for every file image you want to generate.   
 
-Each field is separated by the vertical bar ( `|` )  character.  It is analogous to a CSV database file where the fields are separated by commas.  The order of the fields are B,A,R,Y,X,L. 
+Each field is separated by the comma.  
+The order of the fields are the MAME stared order: Button1, Button 2, Button3, etc 
 
-Example contents of keylayout.txt:  
-`#BASENAME OF ROM|Button B|Button A|Button R|Button Y|Button X|Button L `  
-`default|B|A|R|Y|X|L`  
-`asteroid|Hyperspace||||Thrust|Fire`  
-`pacman|Speed`  
+Example contents of button_map.csv:  
+`#BASENAME_OF_ROM,Button1,Button1,Button2,Button3,Button,Button4, `  
+`default,B,A,R,Y,X,L`  
+`asteroid,Hyperspace,,,Thrust,Fire`  
+`pacman,Speed`  
 
 NOTES:
-* The fields may contain spaces or other special characters if desired, (just avoid the vertical bar character). * It does much matter if the file contains lines you will never use, ike the first line that describes the  field order.  All lines are ignored except for the one matched.
+* The fields may contain spaces or other special characters if desired, (just avoid the comma character). * It does much matter if the file contains lines you will never use, like the first line that describes the  field order.  All lines are ignored except for the one matched.
 * If your game has only one or two buttons, you do not have to specify all 6 field separators ASSUMING you need just the first two (B and A) buttons in the list.
-* If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more vertical bar characters next to each other to indicate the used buttons. Example: on my cabinet, for Asteroids, I have custom mapped right hand buttons to B, X, and L to mimic (as closely as possible) the layout an original Asteroids cabinet.  Buttons Y, A, and R do not get used.
+* If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the used buttons. Example: on my cabinet, for Asteroids, I have custom mapped right hand buttons to B, X, and L to mimic (as closely as possible) the layout an original Asteroids cabinet.  Buttons Y, A, and R do not get used.
 
 TIPS  
 * It is best to keep the button-action text as short as possible. A single word is preferred.  Currently the script does not adjust the font size, and you could easily wind up with overlapping text if you use a lot of characters. Perhaps an enhancement for the future...   
@@ -154,6 +155,14 @@ Example:  -geometry +50+100.
 The pair of signed integers forms an X,Y offset.  It moves the image slightly up, down, left or right from the spot that the -gravity switch placed it initially.  In the above example, +50 means move the image to the right by 50 pixels, and +100 upwards by 100 pixels.  It gets slightly confusing because if  you use -gravity north to initially place the image at center-top, then +100 would mean to move the image downwards by 100 pixels!
 * -annotate (which is always followed by a pair signed integer numbers, bunched up together form one string).  -annotate does for text strings, what -geometry does for images.  It works in conjunction with the -gravity switch to fine tune where the text will end up.  
 
+**Installing Image Magic on the Raspberry Pi**  
+`sudo apt-get update`  
+`sudo apt-get install imagemagick`  
+
+**Installing Image Magic on the Mac OSX**  
+Follow the instructions at https://www.imagemagick.org/script/download.php  
+Then edit following line in the `findCurrentOSType` function, inside the `button_map.sh` script.  
+  `export MAGICK_HOME="$HOME/Documents/Hobby/Arcade/ImageMagick-7.0.8`
 
 ## Pi-to-Pi communication
 
