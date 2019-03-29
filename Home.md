@@ -136,7 +136,7 @@ Example contents of button_map.csv:
 NOTES:
 * The fields may contain spaces or other special characters if desired, (just avoid the comma character).   * It does much matter if the file contains lines you will never use, like the first line that describes the  field order.  All lines are ignored except for the one matched.  
 * If your game has only one or two buttons, you do not have to specify all 6 field separators ASSUMING you need just the first two (B and A) buttons in the list.  
-* If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the used buttons. Example: `asteroid,Hyperspace,,,Thrust,Fire` 
+* If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the unused buttons. Example: `asteroid,Hyperspace,,,Thrust,Fire` 
 * If you want a to indicate the button is active, but don't want a label, just use whitespace between the commas. Example: `dkong, ,`  
 
 TIPS  
