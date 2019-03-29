@@ -78,7 +78,7 @@ The software consist of three main components
 
 Initially I thought I could use a single RPi, and have the game run via the HDMI port and also have a static image displayed on the LCD port.   However Raspian only has one frame buffer.  You can drive the HDMI port, or the LCD port, but not both at the same time. This limtiation is how I arrived at using a second RPi for the button map.
 
-## Generating a per-game button map image
+## 1) Generating a per-game button map image
 
 This section covers the scripts, directories and software the generates a custom diagram that matches the layout of the user's control panel.  Generating the button map images has five main components;
 
@@ -170,7 +170,7 @@ Follow the instructions at https://www.imagemagick.org/script/download.php
 Then edit following line in the `findCurrentOSType` function, inside the `button_map.sh` script.  
   `export MAGICK_HOME="$HOME/Documents/Hobby/Arcade/ImageMagick-7.0.8`
 
-## Pi-to-Pi communication
+## 2) Pi-to-Pi communication
 
 Communication between the two RPi's is done by establishing a TCPIP socket between the two computers.  Instructions are sent by a client running the main raspberry pi (RPi1) to a server running on the second raspberry pi (RPi2).  The server listens for socket connections, interprets the instructions, takes some action, and sends an acknowledge message back to the client.  Note all communication is initiated by the client.  The server only responds to the message, and takes some action. 
 
