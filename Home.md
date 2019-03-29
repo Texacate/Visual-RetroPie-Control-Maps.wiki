@@ -107,18 +107,19 @@ One issues the command:
 The generated image type will be `.png` by default, and it will be place in the directory `./arcade`.  
 
 OPERATION  
-* The first thing the script does is search the `keylayout.txt` data file, looking for a line that matches the command argument you gave to script.  If, after searching the entire keylayout.txt file, a matching line is not found, it simply prints an error message to screen, and the script terminates.  The format of the keylayout.txt data is described in the next section.
-* If there is a match, the script parses the line and associates each of 6 buttons with the corresponding action text.   The script then begins composing the image.    If there is an action for the button, we use a green button icon, and write the action text over the button in ComicSansMGS font.     If there is no text for a button, we assume the button isn’t used in the game, and we used a darkened button icon.   
-* The background image, and all the button images can be found in the `./src` directory.  The use can customize these images, or ad new buttons icons, as desired,  match your MAME cabinet.
-* Next the script searches for a logo image in the `./wheel` directory.  If it finds one, it sizes it properly, and overlays that image onto the composite image.  If it does does find a logo image, it write the basename  at the top of the image in Arial font.
+* The first thing the script does is attempt to determine of a rom is a parent or clone rom. Button labels from the parent are used when there is not clone-specific button label data.
+* Next the script will search the `button_map.csv` data file, looking for a line that matches the command argument you gave to script. It here is no matching data, the script creates a place holder image in the tmp directory.
+* If there is a match, the script parses the line and associates each of 6 buttons with the corresponding action text.  The script then begins composing the image. For active buttons, a green button icon is drawn, and the button is labeled. If there is no text for a button, we assume the button isn’t used in the game, and we used a darkened button icon.   
+* The background image, and all the button images can be found in the `./src` directory.  The user can customize these images, or add new buttons icons, as desired,  match your MAME cabinet.
+* Next the script searches for a logo image in the `./wheel` directory.  If one is available, it sizes it properly, and overlays that image onto the composite image.  If it does does find a logo image, it write the basename  at the top of the image.
 * The last thing the script does is downsize the final composites image, and save it in the directory:  `./arcade`.  
 
 TIPS AND LIMITATIONS  
 * Currently, `button_map.sh` assumes your control panel has a 2x3 button layout of:  
 `Y X L`  
 `B A R`
-* The script works well in a Mac/OSX terminal, and should work in the linux shell too.  It probably works with Windows, if you have support for a bash shell.  **NOTE: I have not tested this in Windows.**.  
-* The image composition is all done in high resolution, to retain image quality. The finale image resolution is 800x480 save SD card space, and to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match. 1024x768, 960x720, etc. 
+* The script works well in a Mac/OSX, ask Linux terminal.  It probably works with Windows, if you have support for a bash shell.  **NOTE: I have not tested this in Windows.**.  
+* The image composition is all done in high resolution, to retain image quality. The finale image resolution is 800x480 save SD card space, and to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match.
 
 ### button_map.csv
 `button_map.csv` is a simple text database that associates the basename of a rom/game with a set of text strings that will become the button labels in the final button map image.  This file is read  by the `button_map.sh` script, and should contain one line for every file image you want to generate.   
@@ -139,6 +140,9 @@ NOTES:
 
 TIPS  
 * It is best to keep the button-action text as short as possible. A single word is preferred. The script will adjust the font size, but the text can get small for lengthy labels.  
+
+### mame2003-plus.csv  
+This is a text database the associates parent and clone roms.  It is used when a button map image for a clone is desired, but only the button label data available is that of the parent rom.
 
 ### ImageMagic
 
