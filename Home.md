@@ -234,7 +234,7 @@ You may ignore or delete the following files:
 ### On the secondary RPi
 1. Install FBI.  This is a comamnd line utility that display images to the raspberry pi's frame buffer.  
 `sudo apt-get update`  
-`sudo apt-get fbi`  
+`sudo apt-get install fbi`  
 1. Copy the images files to `/home/pi/button_images/arcade`  
 1. Copy the server Python script to `/home/pi/bin/simpleServer.py`  
 1. Start the server  
