@@ -80,7 +80,7 @@ Initially I thought I could use a single RPi, and have the game run via the HDMI
 
 ## Generating a per-game button map image
 
-This section covers the scripts, directories and software the generates a custom diagram that matches the layout of the user's control panel.  Generating the button map images has four main components;
+This section covers the scripts, directories and software the generates a custom diagram that matches the layout of the user's control panel.  Generating the button map images has five main components;
 
 * Some notes on the scriptable image editing program named ImageMagic
 * A simple txt database `button_map.csv`, which associates the basename of a rom/game with a set of text strings to describe button actions.
@@ -118,7 +118,7 @@ TIPS AND LIMITATIONS
 * Currently, `button_map.sh` assumes your control panel has a 2x3 button layout of:  
 `Y X L`  
 `B A R`
-* The script works well in a Mac/OSX, ask Linux terminal.  It probably works with Windows, if you have support for a bash shell.  **NOTE: I have not tested this in Windows.**.  
+* The script works well in a Mac/OSX, and Linux terminals. **NOTE: I have not tested this in Windows.**.  
 * The image composition is all done in high resolution, to retain image quality. The finale image resolution is 800x480 save SD card space, and to match the LCD display hardware I’m using in this project.  If you use a different resolution display, it would make sense to change that to match.
 
 ### button_map.csv
