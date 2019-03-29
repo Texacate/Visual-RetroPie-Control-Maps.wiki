@@ -125,7 +125,7 @@ TIPS AND LIMITATIONS
 `button_map.csv` is a simple text database that associates the basename of a rom/game with a set of text strings that will become the button labels in the final button map image.  This file is read  by the `button_map.sh` script, and should contain one line for every file image you want to generate.   
 
 Each field is separated by the comma.  
-The order of the fields are the MAME stared order: Button1, Button 2, Button3, etc 
+The order of the fields are the MAME standard order: Button1, Button2, Button3, etc 
 
 Example contents of button_map.csv:  
 `#BASENAME_OF_ROM,Button1,Button1,Button2,Button3,Button,Button4, `  
@@ -134,7 +134,7 @@ Example contents of button_map.csv:
 `pacman,Speed`  
 
 NOTES:
-* The fields may contain spaces or other special characters if desired, (just avoid the comma character). * It does much matter if the file contains lines you will never use, like the first line that describes the  field order.  All lines are ignored except for the one matched.
+* The fields may contain spaces or other special characters if desired, (just avoid the comma character).   * It does much matter if the file contains lines you will never use, like the first line that describes the  field order.  All lines are ignored except for the one matched.
 * If your game has only one or two buttons, you do not have to specify all 6 field separators ASSUMING you need just the first two (B and A) buttons in the list.
 * If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the used buttons. Example: on my cabinet, for Asteroids, I have custom mapped right hand buttons to B, X, and L to mimic (as closely as possible) the layout an original Asteroids cabinet.  Buttons Y, A, and R do not get used.
 
