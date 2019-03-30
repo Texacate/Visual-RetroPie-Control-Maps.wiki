@@ -272,4 +272,22 @@ You may ignore or delete the following files:
 
 # Testing and configuration
 
+### Font issues
+Once you have ImageMagick installed, its a good idea see what fonts are available on you system. Here are the commands:  
+`convert -list font` (Linux)
+`magick convert -list font` (OSX)
+
+### database issues
+I have provided three different file want button data.  
+`controls.csv`  
+`button.csv`  
+`custom.csv`  
+But `button_map.sh` only reads one of them.  I hope to combine them into just single file in the future.  The first two are essentially the exact same data but I've tried to trim out overly verbose names, and unnecessary whitespace from the first one.  The the 3rd one contains other rom where there wasn't an official source yet.  These are just my suggested names.  Please send feedback on the last two files!!  
+
+### wheel data
+You have to include your own source of wheel data.  I've included couple examples to illustrate how it works.  If all you image files don't have wheel/logo art, this is why. 
+
+### Many of the buttons locations don't match my cabinet, (but some do)!
+This has to be configured as best you can inside the script.  The database is assumed to be in MAME order: b1, b2, b3, b4...  MAME order is mapped to RetroPad names  A,B,X,Y,L,R, etc. And finally the RetroPad names get mapped to a button arrangement to build the image.  **The script does not track customizations made in RetroArch.**  Keep all your cores with the same default mapping if at all possible.
+
 (testing tips)
