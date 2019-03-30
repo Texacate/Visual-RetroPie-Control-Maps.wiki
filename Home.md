@@ -217,9 +217,10 @@ If the corresponding image file is not found, the server program will look for a
 Finally: Upon the ending a game, the client instructs the server to display the EmulationStation button mapping.  The file must reside in the "all" subdirectory, and have a basename of "emulation_station".  For Example: `/home/pi/button_map/all/emulation_station.png`
 
 # Installing the software components
-First, get a copy of the project files. From the [Code] tab at the top of this, Click on the green [Clone or Download] button, athen select [Download ZIP].  Unpack this somewhere on your computer.  
-
-Next, Download/Install ImageMagick. See [ImageMagick](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#imagemagick) section above.
+* First, get a copy of the project files. From the [Code] tab at the top of this page, Click on the green [Clone or Download] button, select [Download ZIP].  
+![download](https://github.com/Texacate/Visual-RetroPie-Control-Maps/blob/master/tmp/download.png?raw=true)
+* Unpack this file somewhere on your computer.    
+* Next, Download/Install ImageMagick. See [ImageMagick](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#imagemagick) section above.
 
 ## Preparing to create images  
 The rest this section assume you will building the images right on the raspberry pi.  If you are doing is elsewhere you need to adjust where the files go.
