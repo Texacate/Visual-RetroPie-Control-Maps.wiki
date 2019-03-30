@@ -83,9 +83,9 @@ Initially I thought I could use a single RPi, and have the game run via the HDMI
 This section covers the scripts, directories and software the generates a custom diagram that matches the layout of the user's control panel.  Generating the button map images has five main components;
 
 * Some notes on the scriptable image editing program named ImageMagick
-* A simple txt database `button_map.csv`, which associates the basename of a rom/game with a set of text strings to describe button actions.
-* A database of parent/clone rom names.  `mame2003-plus.csv`  
-* A shell script named: `button_map.sh` that ties of the above together
+* `button_map.csv` A simple txt database, which associates the basename of a rom/game with button labels
+* `mame2003-plus.csv` A database of parent/clone rom names.   
+* `button_map.sh` A shell script that ties of the above together
 * A set of directories/folders were the action takes place.
 
 ### Directory structure for building button images
@@ -131,14 +131,15 @@ Example contents of button_map.csv:
 `#BASENAME_OF_ROM,Button1,Button1,Button2,Button3,Button,Button4, `  
 `default,B,A,R,Y,X,L`  
 `asteroid,Hyperspace,,,Thrust,Fire`  
-`pacman,Speed`  
+`dkong,Jump`  
 
 NOTES:
 * The fields may contain spaces or other special characters if desired, just avoid the comma character.   
 * It does much matter if the file contains lines you will never use, like the first line that describes the  field order.  All lines are ignored except for the one matched.  
 * If your game has only one or two buttons, you do not have to specify all 6 field separators ASSUMING you need just the first two (B and A) buttons in the list.  
-* If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the unused buttons. Example: `asteroid,Hyperspace,,,Thrust,Fire` 
+* If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the unused buttons. Example: `asteroid,Hyperspace,,,Thrust,Fire`.
 * If you want a to indicate the button is active, but don't want a label, just use whitespace between the commas. Example: `dkong, ,`  
+* At some point I want to standardized the label database, and provide a separate one for personal customizations. This is a work in progress.  
 
 TIPS  
 * It is best to keep the button-action text as short as possible. A single word is preferred. The script will adjust the font size, but the text can get small for lengthy labels.  
