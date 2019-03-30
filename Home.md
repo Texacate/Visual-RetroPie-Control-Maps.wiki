@@ -218,10 +218,24 @@ Finally: Upon the ending a game, the client instructs the server to display the 
 # Installing the software components
 1. Get a copy of the project files. From the [Code] tab at the top of this, Click on the green [Clone or Download] button, athen select [Download ZIP].  Unpack this somewhere on your computer.
 1. Download/Install ImageMagick. See [ImageMagick](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#imagemagick) section above.
-1. You may need to make the button_map.sh script executable.  
-`chmod +x button_map.sh`
-1. Build your first image  
-`./button_map.sh 88games`
+1. If you do not already have a /home/pi/bin directory, create one:  
+`mkdir /home/pi/bin`  
+1. Copy the image building shell scripts to your /home/pi/bin directory, and make them executable:  
+`cp  button_map.sh  /home/pi/bin/.`  
+`cp  for_all_roms.sh  /home/pi/bin/.`  
+`chmod +x  /home/pi/bin/button_map.sh`   
+`chmod +x  /home/pi/bin/for_all_roms.sh`  
+1. Create a working directory for image building:    
+`mkdir /home/pi/button_images`  
+1. Copy the source images to your working area:    
+`cp -r ./src /home/pi/button_images/.`  
+1. Copy the database files to your working area:  
+`cp  *.csv  /home/pi/button_images/.`  
+1. Create a temporary and and output directory for generated images:    
+`mkdir /home/pi/button_images/arcade`   
+`mkdir /home/pi/button_images/tmp`  
+1. Build your first image:    
+`button_map.sh 88games`
 1. See the [Testing and configuration](https://github.com/Texacate/Visual-RetroPie-Control-Maps/wiki#testing-and-configutaion) section below.
 
 ##  For users interested only in image creation:
