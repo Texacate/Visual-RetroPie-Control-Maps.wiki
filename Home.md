@@ -257,9 +257,9 @@ You may ignore or delete the following files:
 `sudo apt-get install fbi`  
 1. Copy the images files to `/home/pi/button_images/arcade`  
 1. Copy the server Python script to `/home/pi/bin/simpleServer.py`  
-1. Start the server  
+1. Start the server as a background process    
 `cd /home/pi/bin`  
-`python3 ./simpleServer.py > /dev/null &`  
+`python3 ./simpleServer.py >> /dev/null &`  
 `exit`  
 
 ### On the primary RPi
