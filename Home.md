@@ -277,17 +277,17 @@ Once you have ImageMagick installed, its a good idea see what fonts are availabl
 `convert -list font` (Linux)  
 `magick convert -list font` (OSX)  
 
-### database issues
+### Database issues
 I have provided three different files containing button data.  
-`controls.csv`  
-`button.csv`  
-`custom.csv`  
-But `button_map.sh` only reads one of them.  I hope to combine them into just single file in the future.  The first two are essentially the exact same data but I've tried to trim out overly verbose names, and unnecessary whitespace from the first one.  The the 3rd one contains other rom where there wasn't an official source yet.  These are just my suggested names.  Please send feedback on the last two files!!  
+`controls.csv`     Direct port of the controls.dat info in .csv format   
+`button_map.csv`   Same as above, but with abbreviated text   
+`custom_map.csv`   Additional names I've been collecting, ~300 so far.  
+Out of the box, `button_map.sh` only reads `button_map.csv`  To change it edit the BUTTONDB variable.  Many of the labels in `custom_map.csv` come from www.arcade-museum.com.  Others are just me playing the game, trying to figure out what the buttons do.  Eventually, I'll merge the data in `custom_map.csv` into `button_map.csv` and have custom_map.csv be used **only** for specific titles, where I've moved a button, or don't like the official label.  
 
 ### Wheel data
 You have to include your own source of wheel data.  I've included couple examples to illustrate how it works.  If all your image files don't have wheel/logo art, this is why.  Check the path name in the script.
 
 ### Many of the buttons locations don't match my cabinet, (but some do)!
-This has to be configured as best you can inside the script.  The database is assumed to be in MAME order: b1, b2, b3, b4, b6, b6, ...  MAME order is mapped to RetroPad names  A,B,X,Y,L,R, etc. And finally the RetroPad names get mapped to a button arrangement to build the image.  **The script does not track customizations made in RetroArch.**  Keep all your cores with the same default mapping if at all possible.
+This has to be configured as best you can inside the script.  The database is assumed to be in MAME order: b1, b2, b3, b4, b6, b6, ...  MAME order is mapped to RetroPad names  A,B,X,Y,L,R, etc. And finally the RetroPad names get mapped to a button arrangement to build the image.  **The script does not track customizations made in RetroArch.**  Keep all your cores with the same default mapping if at all possible.  See the note above on custom_map.csv.  
 
 (testing tips)
