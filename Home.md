@@ -97,22 +97,23 @@ This section covers the scripts, directories and software the generates a custom
 
 ### button_map.sh
 
-USAGE  
+
 **button_map.sh** is a BASH shell script that does the all work to generate a custom image.  It generates a single image at a time, and the script accepts only one argument. Namely: The basename of the image to be created.  Note, this should be the exact same basename as the rom file being selected by EmulationStation.   
 
+USAGE  
 For example, to generate a button map for Asteroids (rom name: ateriod.zip), 
 One issues the command:  
   `./button_map.sh asteroid`  
-The generated image type will be `.png` by default   
-and it will be place in the directory `./arcade`.  
+Do not include the .zip extension.
+The generated image is named `asteriod.png`,and placed in the directory `./arcade` directory.  
 
 OPERATION  
-* First the script determines if a rom is a parent or clone rom. Button labels from the parent are used when there is no clone-specific button label data.
-* Next the script will search the `button_map.csv` data file, looking for a line that matches the command argument you gave to script. If no data is found, the script generates a place holder image in the `./tmp` directory.
-* If there is a match, the line gets parsed, associating each active button with its corresponding action text.  The script then begins composing the image. For active buttons, a green button icon is drawn, and the button is labeled. If there is no text for a button, we assume the button isn’t used in the game, and draw a darkened button icon.   
-* The background image, and all the button images can be found in the `./src` directory.  The user can customize these images, or add new buttons icons, as desired, to match your MAME cabinet.
-* Next the script searches for a logo image in the `./wheel` directory.  If one is available, it sizes it properly, and overlays that image onto the composite image.  If a logo image is not found, the rom name is written along the top instead.
-* The last thing the script does is downsize the final composite image, and saves it in the `./arcade` directory.  
+* First the script determines if a rom is a parent or clone rom. Button labels from the parent are used when there is no clone-specific button label data.  
+* Next the script looks for button label data in `button_map.csv` data file. If no data is found, the script generates a place holder image, and leave it in the `./tmp` directory.  
+* If there is a match, an image is composed. Active buttons will have a green button icon, and inactive ones will have a darkened button icon. The buttons will be labeled with the text found in `button_map.csv`.  
+* The background image, and all the button icons can be found in the `./src` directory.  The user can customize these images, or add new buttons icons, as desired, to match your MAME cabinet.  
+* The script searches for a logo image in the `./wheel` directory.  If one is available it will be added to  composite image else the rom name is written along the top instead.  
+* Finally the image is downsized, and saved to the `./arcade` directory.  
 
 TIPS AND LIMITATIONS  
 * Currently, `button_map.sh` assumes your control panel has a 2x3 button layout of:  
@@ -122,10 +123,10 @@ TIPS AND LIMITATIONS
 * The image composition is all done in high resolution, to retain image quality. Then finale image is downsized to 800x480. This is resolution of the dedicated LCD display hardware I’m using my build. If you are using the images as a game launch image, it would make sense to change the resolution to 1920x1080 or whatever to match your display.
 
 ### button_map.csv
-`button_map.csv` is a simple text database that associates the basename of a rom/game with a set of text strings that will become the button labels in the final button map image.  This file is read  by the `button_map.sh` script, and should contain one line for every file image you want to generate.   
+`button_map.csv` is a simple text database that associates the basename of a rom/game with a set button labels for the final button map image.  This file is read  by the `button_map.sh` script, and should contain one line for every file image you want to generate.   
 
 Each field is separated by the comma.  
-The order of the fields are the MAME standard order: Button1, Button2, Button3, etc 
+The order of the lables are the standard MAME button order: P1_Button1, P1_Button2, P1_Button3, etc 
 
 Example contents of button_map.csv:  
 `#BASENAME_OF_ROM,Button1,Button1,Button2,Button3,Button,Button4, `  
@@ -136,31 +137,19 @@ Example contents of button_map.csv:
 NOTES:
 * The fields may contain spaces or other special characters if desired, just avoid the comma character.   
 * It does much matter if the file contains lines you will never use, like the first line that describes the  field order.  All lines are ignored except for the one matched.  
-* If your game has only one or two buttons, you do not have to specify all 6 field separators ASSUMING you need just the first two (B and A) buttons in the list.  
+* If your game has only one or two buttons, you do not have to specify all field separators.
 * If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the unused buttons. Example: `asteroid,Hyperspace,,,Thrust,Fire`.
 * If you want a to indicate the button is active, but don't want a label, just use whitespace between the commas. Example: `dkong, ,`  
-* At some point I want to standardized the label database, and provide a separate one for personal customizations. This is a work in progress.  
+* At some point I want to use a single main label database, and provide a separate one for personal customizations. This is a work in progress.  
 
 TIPS  
 * It is best to keep the button-action text as short as possible. A single word is preferred. The script will adjust the font size, but the text can get small for lengthy labels.  
 
 ### mame2003-plus.csv  
-This is a text database the associates parent and clone roms.  It is used when a button map image for a clone is desired, but only the button label data available is that of the parent rom.
+This is a text database the associates parent and clone roms.  It is used when a button map image for a clone is desired, but only the parent button label data is available.  
 
-### ImageMagick
-
+### ImageMagick  
 ImageMagic is the scriptable image editor, used to build up the final image, from all the pieces (background image, button images, logo image, and text labels).  It's downloadable for various OS's from: https://imagemagick.org
-
-This wiki is not intended to be a tutorial on ImageMagic.  However I used the following features quite a lot:
-
-When placing the button and logo images into the backgrounders image, or placing text,  I make a lot of use of the following three options:
-* -gravity ( which is immediately followed by: north, south, east, west, northwest, northeast, southeast, or southwest).
--Example: -gravity south
-This places button image at the bottom center of the background image.
-* -geometry (which is always followed by a pair signed integer numbers, bunched up together form one string).  
-Example:  -geometry +50+100.  
-The pair of signed integers forms an X,Y offset.  It moves the image slightly up, down, left or right from the spot that the -gravity switch placed it initially.  In the above example, +50 means move the image to the right by 50 pixels, and +100 upwards by 100 pixels.  It gets slightly confusing because if  you use -gravity north to initially place the image at center-top, then +100 would mean to move the image downwards by 100 pixels!
-* -annotate (which is always followed by a pair signed integer numbers, bunched up together form one string).  -annotate does for text strings, what -geometry does for images.  It works in conjunction with the -gravity switch to fine tune where the text will end up.  
 
 **Installing ImageMagic on the Raspberry Pi**  
 `sudo apt-get update`  
@@ -170,6 +159,16 @@ The pair of signed integers forms an X,Y offset.  It moves the image slightly up
 Follow the instructions at https://www.imagemagick.org/script/download.php  
 Then edit following line in the `findCurrentOSType` function, inside the `button_map.sh` script.  
   `export MAGICK_HOME="$HOME/Documents/Hobby/Arcade/ImageMagick-7.0.8`
+
+**Notes**  
+This wiki is not intended to be a tutorial on ImageMagic.  However I used the following features quite a bit:  
+* -gravity ( which is immediately followed by: north, south, east, west, northwest, northeast, southeast, or southwest).
+-Example: -gravity south
+This places button image at the bottom center of the background image.
+* -geometry (which is always followed by a pair signed integer numbers, bunched up together form one string).  
+Example:  -geometry +50+100.  
+The pair of signed integers forms an X,Y offset.  It moves the image slightly up, down, left or right from the spot that the -gravity switch placed it initially.  In the above example, +50 means move the image to the right by 50 pixels, and +100 upwards by 100 pixels.  It gets slightly confusing because if  you use -gravity north to initially place the image at center-top, then +100 would mean to move the image downwards by 100 pixels!
+* -annotate (which is always followed by a pair signed integer numbers, bunched up together form one string).  -annotate does for text strings, what -geometry does for images.  It works in conjunction with the -gravity switch to fine tune where the text will end up.  
 
 ## 2) Pi-to-Pi communication
 
