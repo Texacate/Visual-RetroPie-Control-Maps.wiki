@@ -80,13 +80,15 @@ Initially I thought I could use a single RPi, and have the game run via the HDMI
 
 ## 1) Generating a per-game button map image
 
-This section covers the scripts, directories and software the generates a custom diagram that matches the layout of the user's control panel.  Generating the button map images has five main components;
+This section covers the scripts, directories and software the generates a custom diagram that matches the layout of the user's control panel.
 
 * Some notes on the scriptable image editing program named ImageMagick
-* `button_map.csv` A simple txt database, which associates the basename of a rom/game with button labels
+* `primary_map.csv` A text database, which associates the basename of a rom/game with button labels. Derived from the controls.dat v1.4.1  
+* `secondary_map.csv` Additional button labels. Derived from gamesdatabase.org and arcade-museum.com.  
+* `custom_map.csv`   Optional database intended for personal label customization.  
 * `mame2003-plus.csv` A database of parent/clone rom names.   
-* `button_map.sh` A shell script that ties of the above together
-* A set of directories/folders were the action takes place.
+* `button_map.sh` A shell script that reads the CSV files, and generate and image.  
+* A set of directories/folders were the action takes place.  
 
 ### Directory structure for building button images
 
@@ -96,7 +98,6 @@ This section covers the scripts, directories and software the generates a custom
 * **./WHEEL** - The `./wheel` directory should contain a set of **optional** game logo images, which can be included the final button map image These logo files are not required, but it goes a long way to make the final image look nice.  
 
 ### button_map.sh
-
 
 **button_map.sh** is a BASH shell script that does the all work to generate a custom image.  It generates a single image at a time, and the script accepts only one argument. Namely: The basename of the image to be created.  Note, this should be the exact same basename as the rom file being selected by EmulationStation.   
 
@@ -108,8 +109,9 @@ Do not include the .zip extension.
 The generated image is named `asteriod.png`,and placed in the directory `./arcade` directory.  
 
 OPERATION  
-* First the script determines if a rom is a parent or clone rom. Button labels from the parent are used when there is no clone-specific button label data.  
-* Next the script looks for button label data in `button_map.csv` data file. If no data is found, the script generates a place holder image, and leave it in the `./tmp` directory.  
+  
+* The script searches for button label data in the following order 1st:`custom_map.csv` 2nd:`primary_map.csv` 3rd:`secondary_map.csv` data file.  The script also determines if a rom is a parent or clone rom. Button labels from the parent are used only when there is no clone-specific button label data.  
+* If no data is found, the script generates a place holder image, and leave it in the `./tmp` directory. 
 * If there is a match, an image is composed. Active buttons will have a green button icon, and inactive ones will have a darkened button icon. The buttons will be labeled with the text found in `button_map.csv`.  
 * The background image, and all the button icons can be found in the `./src` directory.  The user can customize these images, or add new buttons icons, as desired, to match your MAME cabinet.  
 * The script searches for a logo image in the `./wheel` directory.  If one is available it will be added to  composite image else the rom name is written along the top instead.  
@@ -122,13 +124,13 @@ TIPS AND LIMITATIONS
 * The script works well in a Mac/OSX, and Linux terminals. **NOTE: I have not tested this in Windows.**.  
 * The image composition is all done in high resolution, to retain image quality. Then finale image is downsized to 800x480. This is resolution of the dedicated LCD display hardware I’m using my build. If you are using the images as a game launch image, it would make sense to change the resolution to 1920x1080 or whatever to match your display.
 
-### button_map.csv
-`button_map.csv` is a simple text database that associates the basename of a rom/game with a set button labels for the final button map image.  This file is read  by the `button_map.sh` script, and should contain one line for every file image you want to generate.   
+### custom_map.csv, primary_map.csv, secondary_map.csv
+These are a simple text databases which associate the basename of a rom/game with a set button labels for the final button map image.  The files are read by `button_map.sh`, and should contain one line for every file image you want to generate.   
 
-Each field is separated by the comma.  
+Each field is separated by a comma.  
 The order of the lables are the standard MAME button order: P1_Button1, P1_Button2, P1_Button3, etc 
 
-Example contents of button_map.csv:  
+Example contents of custom_map.csv:  
 `#BASENAME_OF_ROM,Button1,Button1,Button2,Button3,Button,Button4, `  
 `default,B,A,R,Y,X,L`  
 `asteroid,Hyperspace,,,Thrust,Fire`  
