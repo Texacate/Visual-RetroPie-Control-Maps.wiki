@@ -112,7 +112,7 @@ OPERATION
   
 * The script searches for button label data in the following order 1st:`custom_map.csv` 2nd:`primary_map.csv` 3rd:`secondary_map.csv` data file.  The script also determines if a rom is a parent or clone rom. Button labels from the parent are used only when there is no clone-specific button label data.  
 * If no data is found, the script generates a place holder image, and leave it in the `./tmp` directory. 
-* If there is a match, an image is composed. Active buttons will have a green button icon, and inactive ones will have a darkened button icon. The buttons will be labeled with the text found in `button_map.csv`.  
+* If there is a match, an image is composed. Active buttons will have a green button icon, and inactive ones will have a darkened button icon. The buttons will be labeled with the text found in the `_map.csv` files.  
 * The background image, and all the button icons can be found in the `./src` directory.  The user can customize these images, or add new buttons icons, as desired, to match your MAME cabinet.  
 * The script searches for a logo image in the `./wheel` directory.  If one is available it will be added to  composite image else the rom name is written along the top instead.  
 * Finally the image is downsized, and saved to the `./arcade` directory.  
