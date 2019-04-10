@@ -102,11 +102,11 @@ This section covers the scripts, directories and software the generates a custom
 **button_map.sh** is a BASH shell script that does the all work to generate a custom image.  It generates a single image at a time, and the script accepts only one argument. Namely: The basename of the image to be created.  Note, this should be the exact same basename as the rom file being selected by EmulationStation.   
 
 USAGE  
-For example, to generate a button map for Asteroids (rom name: ateriod.zip), 
+For example, to generate a button map for Asteroids (rom name: ateroid.zip), 
 One issues the command:  
   `./button_map.sh asteroid`  
 Do not include the .zip extension.
-The generated image is named `asteriod.png`,and placed in the directory `./arcade` directory.  
+The generated image is named `asteroid.png`,and placed in the directory `./arcade` directory.  
 
 OPERATION  
   
@@ -132,13 +132,13 @@ The order of the lables are the standard MAME button order: P1_Button1, P1_Butto
 
 Example contents of custom_map.csv:  
 `#BASENAME_OF_ROM,Button1,Button1,Button2,Button3,Button,Button4, `  
-`default,B,A,R,Y,X,L`  
+`default,Y,X,L,B,A,R`  
 `asteroid,Hyperspace,,,Thrust,Fire`  
 `dkong,Jump`  
 
 NOTES:
 * The fields may contain spaces or other special characters if desired, just avoid the comma character.   
-* It does much matter if the file contains lines you will never use, like the first line that describes the  field order.  All lines are ignored except for the one matched.  
+* It does much matter if the file contains lines you will never use. All lines are ignored except for the one matched.  
 * If your game has only one or two buttons, you do not have to specify all field separators.
 * If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the unused buttons. Example: `asteroid,Hyperspace,,,Thrust,Fire`.
 * If you want a to indicate the button is active, but don't want a label, just use whitespace between the commas. Example: `dkong, ,`  
