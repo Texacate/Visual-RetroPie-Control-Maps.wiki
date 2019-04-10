@@ -282,15 +282,29 @@ Once you have ImageMagick installed, its a good idea see what fonts are availabl
 
 ### Database issues
 I have provided three different files containing button data.  
-`controls.csv`     Direct port of the button labels in controls.dat info to .csv format   
-`button_map.csv`   Same as above, but with abbreviated text   
-`custom_map.csv`   Additional names I've been collecting, ~300 so far.  
-Out of the box, `button_map.sh` only reads `button_map.csv`  To change it, edit the BUTTONDB variable.  Many of the labels currently in `custom_map.csv` come from www.arcade-museum.com.  Others are just me playing the game, trying to figure out what the buttons do.  On the ToDo list is merging the `custom_map.csv` data into `button_map.csv`. Afterwards custom_map.csv will be used **only** for specific titles, where I've moved a button, or don't like the official label. But for now they are separated. If anyone knows of a better database of names, please let me know.
+`primary_map.csv`     A port of the controls.dat data to .csv format   
+`secondary_map.csv`   Additional game data I've been collecting, ~1000 games so far.  
+`custom_map.csv`      A file reserved for user-specific customizations.
+If anyone knows of a better/more-official database of button labels, please let me know.  On my To-Do list is porting the data from lr-mame2003-plus project (instead of controls.dat, which has not been updated since ~2011). 
 
 ### Wheel data
 You have to supply your own source of wheel data.  I've included couple examples to illustrate how it works.  If all your image files don't have wheel/logo art, this is why.  Check/edit the LOGO_DIR pathname in the script.
 
 ### Many of the buttons locations don't match my cabinet, (but some do)!
-This has to be configured as best you can inside the script.  The database is assumed to be in MAME order: b1, b2, b3, b4, b6, b6, ...  MAME order is mapped to RetroPad names  A,B,X,Y,L,R, etc. And finally the RetroPad names get mapped to a button arrangement to build the image.  **The script does not track customizations made in RetroArch.**  Keep all your cores with the same default mapping if at all possible.  See the note above on custom_map.csv.  
+This has to be configured as best you can inside the script.   Out-of-the-box, the mapping is like this: 
+
+```
+MAME   RetroPad  CntrPnl
+123  -->  YXL -->  123
+456  -->  BAR -->  456
+```
+
+If your RetroPie and controls panel setup is different, you will have to edit one or more of the following functions in the code:
+```
+map_buttons_retro_pad ()
+map_buttons_control_panel_6btn ()
+gen_rom_button_map () 
+```  
+
 
 (testing tips)
