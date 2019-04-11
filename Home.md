@@ -124,11 +124,14 @@ TIPS AND LIMITATIONS
 * The script works well in a Mac/OSX, and Linux terminals. **NOTE: I have not tested this in Windows.**.  
 * The image composition is all done in high resolution, to retain image quality. Then finale image is downsized to 800x480. This is resolution of the dedicated LCD display hardware I’m using my build. If you are using the images as a game launch image, it would make sense to change the resolution to 1920x1080 or whatever to match your display.
 
-### custom_map.csv, primary_map.csv, secondary_map.csv
+### custom_map.csv, primary_map.csv, secondary_map.csv  
 These are a simple text databases which associate the basename of a rom/game with a set button labels for the final button map image.  The files are read by `button_map.sh`, and should contain one line for every file image you want to generate.   
 
-Each field is separated by a comma.  
-The order of the lables are the standard MAME button order: P1_Button1, P1_Button2, P1_Button3, etc 
+* `primary_map.csv`   Derived from the controls.dat v1.4.1 data.  Contains 1062 games.
+* `secondary_map.csv` An additional 1000 titles not found in primary_map.csv but happened to be individually documented on gamesdabase.org and arcade-museum.com.  
+* `custom_map.csv`    Optional database intended for personal label customization.  
+  
+Each field is separated by a comma. The order of the lables are the standard MAME button order: P1_Button1, P1_Button2, P1_Button3, etc 
 
 Example contents of custom_map.csv:  
 `#BASENAME_OF_ROM,Button1,Button1,Button2,Button3,Button,Button4, `  
@@ -142,7 +145,7 @@ NOTES:
 * If your game has only one or two buttons, you do not have to specify all field separators.
 * If your game does not use some of the buttons, AND you need to skip over some buttons; put two or more commas next to each other to indicate the unused buttons. Example: `asteroid,Hyperspace,,,Thrust,Fire`.
 * If you want a to indicate the button is active, but don't want a label, just use whitespace between the commas. Example: `dkong, ,`  
-* At some point I want to use a single main label database, and provide a separate one for personal customizations. This is a work in progress.  
+* The primary and secondary data is kept separate due to the different sources of the data. Perhaps these will be merged in the future. 
 
 TIPS  
 * It is best to keep the button-action text as short as possible. A single word is preferred. The script will adjust the font size, but the text can get small for lengthy labels.  
@@ -281,16 +284,12 @@ Once you have ImageMagick installed, its a good idea see what fonts are availabl
 `magick convert -list font` (OSX)  
 
 ### Database issues
-I have provided three different files containing button data.  
-`primary_map.csv`     A port of the controls.dat data to .csv format   
-`secondary_map.csv`   Additional game data I've been collecting, ~1000 games so far.  
-`custom_map.csv`      A file reserved for user-specific customizations.
-If anyone knows of a better/more-official database of button labels, please let me know.  On my To-Do list is porting the data from lr-mame2003-plus project (instead of controls.dat, which has not been updated since ~2011). 
+The primary and secondary map files containing button labels for over 2100 titles.   If anyone knows of a better, more-official, more-complete database of button label information, please let me know.  On my To-Do list is porting the data from lr-mame2003-plus project (instead of controls.dat, which has not been updated since ~2011).
 
 ### Wheel data
 You have to supply your own source of wheel data.  I've included couple examples to illustrate how it works.  If all your image files don't have wheel/logo art, this is why.  Check/edit the LOGO_DIR pathname in the script.
 
-### Many of the buttons locations don't match my cabinet, (but some do)!
+### The buttons locations don't match my cabinet
 This has to be configured as best you can inside the script.   Out-of-the-box, the mapping is like this: 
 
 ```
@@ -306,5 +305,22 @@ map_buttons_control_panel_6btn ()
 gen_rom_button_map () 
 ```  
 
+Future support will include option for FBAlpha's button mapping,  
+and lr-mame2003-plus's 8-button & Modern FightStick layouts.
+
+```
+FBA    RetroPad  CntrPnl  
+456  -->  YXL -->  123  
+123  -->  BAR -->  456  
+
+Modern   RetroPad       CntrPnl  
+1237 --> Y X R  L  -->  1 2 3 4  
+4568 --> B A R2 L2 -->  5 6 7 8  
+
+8button  RetroPad       CntrPnl
+1237 --> Y X L  R  -->  1 2 3 4
+4568 --> B A L2 R2 -->  5 6 7 8 
+
+```
 
 (testing tips)
