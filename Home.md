@@ -122,7 +122,7 @@ TIPS AND LIMITATIONS
 `Y X L`  
 `B A R`
 * The script works well in a Mac/OSX, and Linux terminals. **NOTE: I have not tested this in Windows.**.  
-* The image composition is all done in high resolution, to retain image quality. Then finale image is downsized to 800x480. This is resolution of the dedicated LCD display hardware I’m using my build. If you are using the images as a game launch image, it would make sense to change the resolution to 1920x1080 or whatever to match your display.
+* The image composition is all done in high resolution, to retain image quality. Then final image is downsized to 800x480. This is resolution of the dedicated LCD display hardware I’m using my build. If you are using the images as a game launch image, it would make sense to change the resolution to 1920x1080 or whatever to match your display.
 
 ### custom_map.csv, primary_map.csv, secondary_map.csv  
 These are a simple text databases which associate the basename of a rom/game with a set button labels for the final button map image.  The files are read by `button_map.sh`, and should contain one line for every file image you want to generate.   
